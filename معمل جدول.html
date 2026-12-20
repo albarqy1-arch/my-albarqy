@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل جدول الضرب</title>
+<meta name="claude:search" content="معمل تفاعلي لتعلّم جداول الضرب من ١ إلى ١٠ بالعربية. يختار الطالب الجدول والعدد والصورة ويرى الناتج بالجمع المكرر والشبكات والعد القفزي على خط الأعداد والنمط ورسم الصورة، مع جدول الضرب الكامل. ألوان مرحة وأرقام عربية هندية.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7e8;--card:#ffffff;--ink:#2a2340;--mut:#6a6385;--pri:#5b3fe6;--pri-t:#ece8ff;--acc:#ff7a2f;--ok:#12997a;--line:#e6dcc8;--row:#f6f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171430;--card:#231e44;--ink:#f4f0ff;--mut:#b4acd8;--pri:#a592ff;--pri-t:#352d68;--acc:#ffa066;--ok:#45d2a5;--line:#3a3468;--row:#2c2656}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171430;--card:#231e44;--ink:#f4f0ff;--mut:#b4acd8;--pri:#a592ff;--pri-t:#352d68;--acc:#ffa066;--ok:#45d2a5;--line:#3a3468;--row:#2c2656}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:1rem}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:900;margin:.2rem 0 .8rem}
+h1 b{color:var(--acc);font-size:1.25em}
+.lab{background:var(--card);border:2px solid var(--line);border-radius:1.2rem;padding:1rem;margin-bottom:.9rem}
+.lab h2{font-size:1rem;margin:0 0 .5rem;color:var(--mut);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+button{font:inherit;cursor:pointer;color:var(--ink)}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:.8rem;padding:.2rem .8rem;font-weight:700;min-width:2.6rem}
+.chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.pic{font-size:1.1rem;padding:.2rem .7rem}
+.play{background:var(--acc);border:0;color:#2a1500;font-weight:900;border-radius:.8rem;padding:.3rem 1rem;margin-inline-start:auto}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.3rem;margin-bottom:.6rem}
+.tab{border:0;background:var(--pri-t);border-radius:.8rem .8rem 0 0;padding:.45rem 1rem;font-weight:700;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--pri);color:#fff}
+.eq{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:.6rem;direction:rtl;font-size:clamp(1.6rem,6vw,2.6rem);font-weight:900;margin:.2rem 0 .6rem}
+.eq .t{display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.eq .t small{font-size:.8rem;color:var(--mut);font-weight:700}
+.eq .r{color:var(--acc)}
+.eq.sm{font-size:clamp(1rem,3.8vw,1.5rem);color:var(--mut);margin:0}
+.say{text-align:center;color:var(--mut);margin:.2rem 0 .8rem;font-weight:700}
+.p{font-size:clamp(1.1rem,4.4vw,1.8rem);line-height:1.15;display:inline-block}
+.groups{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem}
+.grp{display:flex;flex-direction:column;align-items:center;gap:.2rem}
+.box{border:2px solid var(--pri);border-radius:.8rem;background:var(--row);padding:.3rem;display:grid;gap:.05rem;justify-content:center}
+.tot{font-weight:900;color:var(--ok);font-size:1.05rem}
+.plus{font-size:1.6rem;font-weight:900;color:var(--acc)}
+.grid{display:grid;gap:.2rem;align-items:center;text-align:center}
+.grid .rl{font-weight:700;color:var(--mut);font-size:.8rem;padding-inline-end:.3rem}
+.grid .c{background:var(--row);border-radius:.5rem}
+.grid .c.alt{background:var(--pri-t)}
+.grid .p{font-size:clamp(.8rem,3.4vw,1.6rem)}
+.bags{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.bag{width:clamp(5.6rem,24vw,7.6rem);aspect-ratio:1;border:3px dashed var(--acc);border-radius:50%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:.5rem;position:relative}
+.bag.big{width:clamp(7rem,30vw,9.4rem)}
+.bag .p{font-size:clamp(.9rem,3.4vw,1.25rem)}
+.bag em{position:absolute;bottom:-.2rem;inset-inline:0;text-align:center;font-style:normal;font-weight:900;font-size:.85rem;color:var(--acc);background:var(--card);width:max-content;margin:auto;padding:0 .4rem;border-radius:.5rem}
+.pat{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.pc{border:2px solid var(--line);border-radius:.8rem;padding:.3rem;text-align:center;opacity:.4}
+.pc.on{opacity:1;border-color:var(--pri);background:var(--row)}
+.pc small{display:block;color:var(--mut);font-weight:700}
+.pc b{font-size:1.5rem;font-weight:900}
+.pc b i{font-style:normal;color:var(--acc)}
+.note{background:var(--pri-t);border-radius:.8rem;padding:.6rem .9rem;margin-top:.7rem;font-weight:700;text-align:center}
+.full{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.4rem}
+.fi{border:2px solid var(--line);border-radius:.8rem;padding:.2rem;opacity:.4;cursor:pointer;background:none;width:100%}
+.fi.on{opacity:1;border-color:var(--pri);background:var(--row)}
+.fi .eq{color:var(--ink)}
+.scroll{overflow-x:auto}
+.mt{border-collapse:collapse;width:100%;text-align:center;font-weight:700;font-size:clamp(.8rem,3vw,1.1rem)}
+.mt th{color:var(--mut);padding:.3rem}
+.mt td{border:1px solid var(--line);padding:.3rem .1rem;cursor:pointer}
+.mt .rowF,.mt .colN{background:var(--pri-t)}
+.mt .hit{background:var(--acc);color:#2a1500}
+.paper{background:#fffdf7;border:2px solid var(--line);border-radius:1rem;overflow:hidden;margin-top:.6rem}
+.paper.ln{background-image:linear-gradient(#cfd8ef 1px,transparent 1px);background-size:100% 40px}
+.paper.sq{background-image:linear-gradient(#d9def0 1px,transparent 1px),linear-gradient(90deg,#d9def0 1px,transparent 1px);background-size:30px 30px}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.sw{width:2rem;height:2rem;border-radius:50%;border:3px solid var(--line);padding:0;min-width:0}
+.sw[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+#dt{align-items:center}
+svg{width:100%;height:auto;display:block;direction:ltr}
+svg text{fill:var(--ink);font-family:inherit}
+@media(prefers-reduced-motion:no-preference){.chip,.tab{transition:background .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>معمل جدول ضرب <b id="ft">7</b></h1>
+
+<div class="lab">
+  <h2>اختر الجدول (العدد الأول)</h2>
+  <div class="chips" id="fs"></div>
+  <h2 style="margin-top:.8rem">اختر العدد الذي نضرب فيه</h2>
+  <div class="chips" id="nums"></div>
+  <h2 style="margin-top:.8rem">اختر الصورة</h2>
+  <div class="chips" id="pics"><button class="play" id="play">تشغيل من 1 إلى 10</button></div>
+</div>
+
+<div class="lab">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="eq"></div>
+  <div id="panel"></div>
+</div>
+
+<div class="lab">
+  <h2>مساحة الرسم والكتابة</h2>
+  <div class="chips" id="dt"></div>
+  <div class="paper" id="paper"><canvas id="cv" width="900" height="460"></canvas></div>
+</div>
+</div>
+
+<script>
+var P=[["🚗","سيارة"],["⚽","كرة"],["🍎","تفاحات"],["❤️","قلوب"],["🔵","دوائر"]];
+var T=["الجمع المكرر","الشبكات","العد القفزي","النمط","رسم صورة","الجدول كاملاً","كل الجداول"];
+var F=7,n=3,pic=2,tab=0,timer=null;
+function $(i){return document.getElementById(i)}
+function ct(){return F<=3?F:F==4?2:F<=6?3:F<=8?4:5}
+function pics(k){var s="";for(var i=0;i<k;i++)s+='<span class="p">'+P[pic][0]+'</span>';return s}
+function times(){return n==1?"مرة واحدة":n==2?"مرتين":n+" مرات"}
+function tok(t,c,k){return '<span class="t'+(k?' '+k:'')+'"><span>'+t+'</span>'+(c?'<small>'+c+'</small>':'')+'</span>'}
+function E(arr){return arr.map(function(x){return typeof x==="string"?tok(x):tok(x[0],x[1],x[2])}).join("")}
+function head(){
+  var s="";
+  if(tab==0&&n>1){var q=[];for(var i=0;i<n;i++){if(i)q.push("+");q.push(String(F))}q.push("=");q.push(String(F*n));s+='<div class="eq sm">'+E(q)+'</div>'}
+  s+='<div class="eq">'+E([[String(F),"عامل"],"×",[String(n),"عامل"],"=",[String(F*n),"ناتج الضرب","r"]])+'</div>';
+  $("eq").innerHTML=s;
+}
+function addTab(){
+  var h='<p class="say">نجمع العدد '+F+' '+times()+'، وتحت كل مجموعة الناتج حتى الآن</p><div class="groups">';
+  for(var i=1;i<=n;i++){
+    if(i>1)h+='<span class="plus">+</span>';
+    h+='<div class="grp"><div class="box" style="grid-template-columns:repeat('+ct()+',auto)">'+pics(F)+'</div><span class="tot">'+F*i+'</span></div>';
+  }
+  return h+'</div>';
+}
+function gridTab(){
+  var h='<p class="say">عدد الصفوف '+n+'، وفي كل صف '+F+' من الأعمدة</p><div class="grid" style="grid-template-columns:auto repeat('+F+',1fr)"><span></span>';
+  for(var c=1;c<=F;c++)h+='<span class="rl">'+c+'</span>';
+  for(var r=1;r<=n;r++){
+    h+='<span class="rl">صف '+r+'</span>';
+    for(var c2=1;c2<=F;c2++)h+='<span class="c'+(r%2?'':' alt')+'"><span class="p">'+P[pic][0]+'</span></span>';
+  }
+  return h+'</div><div class="note">عدد الصفوف '+n+' × عدد الأعمدة '+F+' = '+F*n+'</div>';
+}
+function jumpTab(){
+  var x0=30,x1=690,sc=(x1-x0)/(10*F),X=function(v){return x0+v*sc};
+  var s='<p class="say">نقفز '+(n==1?'قفزة واحدة':n==2?'قفزتين':n+' قفزات')+'، وطول كل قفزة '+F+'</p><svg viewBox="0 0 720 190" role="img" aria-label="خط الأعداد">';
+  s+='<line x1="'+x0+'" y1="130" x2="'+x1+'" y2="130" stroke="currentColor" stroke-width="3" style="color:var(--mut)"/>';
+  for(var i=0;i<=10;i++){
+    s+='<line x1="'+X(F*i)+'" y1="122" x2="'+X(F*i)+'" y2="138" stroke="currentColor" stroke-width="3" style="color:var(--mut)"/>';
+    s+='<text x="'+X(F*i)+'" y="162" text-anchor="middle" font-size="17" font-weight="'+(i<=n?900:400)+'" opacity="'+(i<=n?1:.4)+'">'+F*i+'</text>';
+  }
+  for(var j=1;j<=n;j++){
+    var a=X(F*(j-1)),b=X(F*j),m=(a+b)/2;
+    s+='<path d="M'+a+' 128 Q'+m+' 50 '+b+' 128" fill="none" stroke="'+(j%2?'#ff7a2f':'#5b3fe6')+'" stroke-width="4" stroke-linecap="round"/>';
+    s+='<text x="'+m+'" y="'+(F==1?72:68)+'" text-anchor="middle" font-size="16" font-weight="900">+'+F+'</text>';
+  }
+  s+='<text x="'+X(F*n)+'" y="30" text-anchor="middle" font-size="30">'+P[pic][0]+'</text>';
+  var seq=[];for(var k=1;k<=n;k++)seq.push(F*k);
+  return s+'</svg><div class="note">العد القفزي بـ '+F+': '+seq.join("، ")+'</div>';
+}
+function patTab(){
+  var h='<p class="say">انظر إلى خانة الآحاد وخانة العشرات في الناتج</p><div class="pat">',ones=[];
+  for(var i=1;i<=10;i++){
+    var v=F*i,t=Math.floor(v/10),o=v%10;ones.push(o);
+    h+='<div class="pc'+(i<=n?' on':'')+'"><small>'+F+' × '+i+'</small><b>'+(t?t:'')+'<i>'+o+'</i></b></div>';
+  }
+  return h+'</div><div class="note">الآحاد: '+ones.join("، ")+'<br>كل ناتج يزيد '+F+' عن الناتج الذي قبله.</div>';
+}
+function drawTab(){
+  var h='<p class="say">ارسم '+(n==1?'دائرة واحدة':n==2?'دائرتين':n+' دوائر')+' وضع في كل دائرة '+F+' من '+P[pic][1]+'</p><div class="bags">';
+  for(var i=1;i<=n;i++)h+='<div class="bag'+(F>=8?' big':'')+'">'+pics(F)+'<em>'+F+'</em></div>';
+  return h+'</div><div class="note">عدد الدوائر '+n+' × '+F+' = '+F*n+'</div>';
+}
+function fullTab(){
+  var h='<p class="say">جدول ضرب '+F+' كاملاً، اضغط على أي سطر لتختاره</p><div class="full">';
+  for(var i=1;i<=10;i++)h+='<button class="fi'+(i<=n?' on':'')+'" data-n="'+i+'"><div class="eq sm">'+E([String(F),"×",String(i),"=",[String(F*i),"","r"]])+'</div></button>';
+  return h+'</div>';
+}
+function allTab(){
+  var h='<p class="say">اضغط على أي خانة لترى جملة ضربها</p><div class="scroll"><table class="mt"><tr><th>×</th>';
+  for(var c=1;c<=10;c++)h+='<th>'+c+'</th>';
+  h+='</tr>';
+  for(var r=1;r<=10;r++){
+    h+='<tr><th>'+r+'</th>';
+    for(var c2=1;c2<=10;c2++)h+='<td data-r="'+r+'" data-c="'+c2+'" class="'+(r==F&&c2==n?'hit':r==F?'rowF':c2==n?'colN':'')+'">'+r*c2+'</td>';
+    h+='</tr>';
+  }
+  return h+'</table></div>';
+}
+var R=[addTab,gridTab,jumpTab,patTab,drawTab,fullTab,allTab];
+function chips(id,cur,fn){
+  var el=$(id);el.innerHTML="";
+  for(var i=1;i<=10;i++){(function(i){var b=document.createElement("button");b.className="chip";b.textContent=i;b.setAttribute("aria-pressed",i==cur);b.onclick=function(){stop();fn(i);render()};el.appendChild(b)})(i)}
+}
+function render(){
+  $("ft").textContent=F;
+  head();
+  $("panel").innerHTML=R[tab]();
+  chips("fs",F,function(i){F=i});
+  chips("nums",n,function(i){n=i});
+  var pe=$("pics");
+  Array.prototype.slice.call(pe.querySelectorAll(".pic")).forEach(function(e){e.remove()});
+  P.forEach(function(p,i){var b=document.createElement("button");b.className="chip pic";b.innerHTML=p[0]+" "+p[1];b.setAttribute("aria-pressed",i==pic);b.onclick=function(){pic=i;render()};pe.insertBefore(b,$("play"))});
+  var tb=$("tabs");tb.innerHTML="";
+  T.forEach(function(t,i){var b=document.createElement("button");b.className="tab";b.setAttribute("role","tab");b.setAttribute("aria-selected",i==tab);b.textContent=t;b.onclick=function(){tab=i;render()};tb.appendChild(b)});
+  ar(document.querySelector(".wrap"));
+}
+function ar(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode())){x.nodeValue=x.nodeValue.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".charAt(d)})}}
+function stop(){if(timer){clearInterval(timer);timer=null;$("play").textContent="تشغيل من ١ إلى ١٠"}}
+$("panel").addEventListener("click",function(e){
+  var t=e.target.closest("[data-n],[data-r]");if(!t)return;
+  if(t.dataset.r){F=+t.dataset.r;n=+t.dataset.c}else n=+t.dataset.n;
+  render();
+});
+$("play").onclick=function(){
+  if(timer){stop();return}
+  n=1;render();$("play").textContent="إيقاف";
+  timer=setInterval(function(){if(n>=10){stop();return}n++;render();$("play").textContent="إيقاف"},1400);
+};
+(function(){
+var cv=$("cv"),cx=cv.getContext("2d"),S=[],cur=null,tool="pen",col="#1d1b2e",size=6,pp="";
+var COL=[["#1d1b2e","أسود"],["#2f6bff","أزرق"],["#e53935","أحمر"],["#12997a","أخضر"],["#ff7a2f","برتقالي"]];
+var SZ=[[3,"رفيع"],[6,"متوسط"],[12,"سميك"]];
+var TL=[["pen","قلم ✏️"],["eraser","ممحاة 🧽"],["stamp","ختم الصورة"]];
+var PP=[["","ورق أبيض"],["ln","مسطّر"],["sq","مربعات"]];
+function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  S.concat(cur?[cur]:[]).forEach(function(s){
+    if(s.t=="stamp"){cx.globalCompositeOperation="source-over";cx.font="46px serif";cx.textAlign="center";cx.textBaseline="middle";cx.fillText(s.e,s.p[0][0],s.p[0][1]);return}
+    cx.globalCompositeOperation=s.t=="eraser"?"destination-out":"source-over";
+    cx.strokeStyle=s.c;cx.lineWidth=s.w*(s.t=="eraser"?3:1);cx.lineCap="round";cx.lineJoin="round";
+    cx.beginPath();s.p.forEach(function(q,i){if(i)cx.lineTo(q[0],q[1]);else cx.moveTo(q[0],q[1])});
+    if(s.p.length==1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);
+    cx.stroke();
+  });
+  cx.globalCompositeOperation="source-over";
+}
+function end(){if(cur){S.push(cur);cur=null;draw()}}
+cv.onpointerdown=function(e){
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  var q=pos(e);
+  if(tool=="stamp"){S.push({t:"stamp",e:P[pic][0],p:[q]});draw();return}
+  cur={t:tool,c:col,w:size,p:[q]};draw();
+};
+cv.onpointermove=function(e){if(cur){cur.p.push(pos(e));draw()}};
+cv.onpointerup=end;cv.onpointercancel=end;
+function mk(txt,pressed,fn,cls){var b=document.createElement("button");b.className=cls||"chip";b.textContent=txt;b.setAttribute("aria-pressed",pressed);b.onclick=fn;return b}
+function bar(){
+  var el=$("dt");el.innerHTML="";
+  TL.forEach(function(t){el.appendChild(mk(t[1],tool==t[0],function(){tool=t[0];bar()}))});
+  COL.forEach(function(c){var b=mk("",col==c[0]&&tool=="pen",function(){col=c[0];tool="pen";bar()},"sw");b.style.background=c[0];b.setAttribute("aria-label",c[1]);el.appendChild(b)});
+  SZ.forEach(function(z){el.appendChild(mk(z[1],size==z[0],function(){size=z[0];bar()}))});
+  PP.forEach(function(p){el.appendChild(mk(p[1],pp==p[0],function(){pp=p[0];$("paper").className="paper "+pp;bar()}))});
+  el.appendChild(mk("تراجع",false,function(){S.pop();draw()}));
+  el.appendChild(mk("مسح الكل",false,function(){S=[];draw()}));
+}
+bar();
+})();
+render();
+</script>
+</body>
+</html>
