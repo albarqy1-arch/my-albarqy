@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أوراق عمل الرياضيات التفاعلية</title>
+<meta name="claude:search" content="أوراق عمل رياضيات تفاعلية للمرحلة الابتدائية باللغة العربية: الآحاد والعشرات والمقارنة والأنماط والجمع، مع قلم للكتابة والرسم.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap');
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:#e6f3ee;color:#17324d;font:500 20px/1.8 Tajawal,Tahoma,sans-serif}
+#bar{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:#006c4f;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+button,select{font:inherit;font-size:17px;border:2px solid #b9d9cd;border-radius:10px;background:#fff;color:#17324d;padding:2px 12px;cursor:pointer}
+.on{background:#ffd45c!important;border-color:#b98500!important}
+.pg{display:none;position:relative;width:720px;margin:12px auto;background:#fff;padding:20px;box-sizing:border-box;border-radius:14px}
+.pg.cur{display:block}
+header{display:grid;grid-template-columns:1fr 130px 1fr;gap:8px;border-bottom:4px double #006c4f;padding-bottom:8px;font-size:16px;align-items:center}
+header label{display:block}header input{width:150px}
+.logo{height:90px;display:grid;place-items:center;overflow:hidden}
+.logo img{max-width:100%;max-height:100%}
+h2{text-align:center;color:#006c4f;margin:8px;font-size:23px}
+h3{background:#fff1bf;border-radius:8px;padding:2px 12px;font-size:20px;margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-around;margin:8px 0}
+.cell{background:#f1f8ff;border:2px solid #cfe3f7;border-radius:12px;padding:6px 12px;text-align:center;flex:1 1 180px}
+input{font:inherit;width:64px;text-align:center;border:0;border-bottom:3px dotted #2878b8;background:#fffbe9;color:#c02660}
+.b{display:inline-flex;gap:4px;align-items:flex-end;direction:ltr;vertical-align:middle;margin:0 8px}
+.t{width:13px;height:100px;border:1px solid #176b9c;background:repeating-linear-gradient(#7cc8ee 0 9px,#176b9c 9px 10px)}
+.o{display:grid;grid-template-columns:13px 13px;gap:3px}.o i{width:11px;height:11px;background:#ffb13d;border:1px solid #9a5b00}
+.v{display:inline-grid;direction:ltr;grid-template-columns:36px 36px 32px;font-size:24px;text-align:center;vertical-align:top}.v small{font-size:12px;color:#5b8577}.v b{font-weight:800;min-height:40px}.v input{grid-column:1/3;width:84px;box-sizing:border-box;direction:ltr;text-align:right;letter-spacing:24px;padding:0;margin:0 -12px 0 0;border-top:3px solid #17324d}.v .m{grid-column:3;margin:0 0 0 10px}
+.e{font-size:18px;letter-spacing:2px;line-height:1.3;max-width:200px;margin:auto}
+u{text-underline-offset:6px;text-decoration-color:#c02660}
+.line{display:flex;direction:ltr;border-top:3px solid #006c4f;margin:16px 0;justify-content:space-between;font-size:15px}.line span::before{content:'|';display:block;margin-top:-14px;text-align:center}
+.h{display:grid;grid-template-columns:repeat(10,1fr);text-align:center;font-size:15px}.h b{border:1px solid #b9d9cd;font-weight:500;cursor:pointer}
+.m{font-weight:800;font-size:24px;margin:0 3px}.v textarea{font:inherit;width:32px;height:44px;line-height:36px;margin:0 auto;padding:0;text-align:center;resize:none;overflow:hidden;border:0;border-top:3px solid #17324d;border-bottom:3px dotted #2878b8;border-radius:0;background:#fffbe9;color:#c02660}.v .cc{display:grid;place-items:center}.v .cc textarea{display:none;width:28px;height:28px;border:2px dashed #c02660;border-radius:50%;font-size:15px;line-height:24px;padding:0;margin:0;text-align:center;resize:none;overflow:hidden;background:#fff;color:#c02660}.v .cc.on textarea{display:block}.bz{cursor:pointer}.bz.hl{background:#ffd1e0;border-radius:6px}.bz:empty::before{content:'·';color:#bbb}.bz.x{color:#c02660;text-decoration:line-through;text-decoration-thickness:3px}.pad{height:240px;border:2px dashed #7fb5a2;border-radius:12px;margin-top:20px;padding:4px 12px;color:#5b8577}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.draw canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+@media print{#bar,.pg{display:block;break-after:page}body{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body>
+<div id="bar"><button id="prev">السابق</button><select id="sel"></select><button id="next">التالي</button>
+<button data-m="" class="on">⌨️ إجابة</button><button data-m="#17324d">✏️ أزرق</button><button data-m="#e0245e">✏️ أحمر</button><button data-m="#0a8f4c">✏️ أخضر</button><button data-m="x">🧽 ممحاة</button><button id="undo">تراجع</button><button id="clr">مسح الرسم</button><button id="reset" style="background:#ffe1e1;border-color:#d11a2a">🔄 بدء من جديد</button></div>
+<main></main>
+<script>
+const rep=(n,s)=>s.repeat(n),EQ=s=>s.split(',').map(x=>x.replace('-','−')+' = _').join(';'),V=s=>s.split(',').map(x=>'{v'+x+'}').join(';');
+const WN='أعد الآحاد والعشرات ثم اكتب العدد',PV='أحوط القيمة المنزلية للرقم الذي تحته خط',AD='أجد ناتج الجمع',WR='اكتب العدد بالأرقام أو الكلمات',ES='أقدّر العدد وأحوط الإجابة';
+const C='_ آحاد و _ عشرات = _';
+/* # عنوان تعليمات، وإلا صف خلاياه مفصولة بـ ; */
+const P=[
+['قراءة الآحاد والعشرات',`#١- مثال (عشرة آحاد تكوّن عشرة واحدة)
+{b34} 4 آحاد و 3 عشرات = 34;{b10} = {b0,10}
+#٢- ${WN}
+{b52} ${C}
+#٣- ${WN}
+{b81} ${C}
+#٤- ${WN}
+{b19} ${C}`],
+['القيمة المنزلية للأعداد حتى 100',`#١- ${PV}
+{b32} ~3~2 (3|30);{b45} ~4~5 (4|40)
+#٢- ${PV}
+{b63} 6~3~ (3|30);{b51} ~5~1 (5|50)
+#٣- ${PV}
+{b49} 4~9~ (9|90);{b18} ~1~8 (1|10)`],
+['الاستدلال المنطقي',`#أحل كل مسألة باستعمال الاستدلال المنطقي
+(١) وقف كل من سعود ومحمد وماهر في صف، فوقف سعود في الجهة اليسرى ولم يقف ماهر بجانبه. فأيهم كان في الوسط؟ _
+(٢) وقف بسام وسيف وسامي وعدنان في خط مستقيم، وكان بسام هو الأول وسيف خلفه وعدنان أمام سامي. فمن كان الرابع؟ _
+(٣) اشترك خالد وهشام وسهيل في رمي القرص، وكان خالد أول من رمى، ولم يكن هشام ثالثًا. فمن كان الثالث؟ _
+(٤) ينتظر فؤاد وسمير وفيصل ومحمود طبيب الأسنان. سيدخل أولًا طالب يبدأ اسمه بحرف (ف)، ثم محمود ثانيًا، وفيصل رابعًا. متى يدخل سمير؟ _`],
+['قراءة الأعداد وكتابتها',`#١- ${WR}
+{b17} 17 ، سبعة عشر;{b12} _ ، _
+سبعون: _;ستون: _
+سبعة وثلاثون: _;خمسة وعشرون: _
+78 : _;13 : _
+(٢) ارتفاع أحد الديناصورات 12 مترًا. يقرأ خالد: ارتفاعه اثنا عشر مترًا. هل قراءته صحيحة؟ (نعم|لا)
+(٣) طول مخالب أحد الديناصورات ثلاثون سنتمترًا. يكتب سعد: 30 سنتمترًا. هل كتابته صحيحة؟ (نعم|لا)`],
+['تقدير عدد مجموعة من الأشياء',`#١- أعدّ لأحصل على العدد المضبوط (الوعاء الأول فيه 50 حبة)
+{*🟤50} 50 حبة;{*🟤20} _ حبة;{*🟤10} _ حبات
+#٢- ${ES}
+{*⭐30} (10|30);{*⭐20} (10|20)
+{*⭐20} (10|20);{*⭐40} (10|40)`],
+['استرجاع ما سبق دراسته (١)',`#١- كم كرة لدى هند تقريبًا؟ ٢- كم نجمة لدى هدى تقريبًا؟
+{*🏐10} _ كرات;{*⭐20} _ نجمة
+٣- يقول سليم إن العدد 55 هو خمسة وأربعون. هل قوله صحيح؟ (نعم|لا)
+#٤- ${WR}
+{b41} _ ، _;{b4} _ ، _
+٥- سحب أسامة وفيصل ونواف 3 بطاقات عليها الأعداد 1، 5، 8. سحب أسامة العدد 5 ولم يسحب نواف العدد 8. فأيهم سحب العدد 8؟ _`],
+['ترتيب الأعداد حتى 100',`#١- اكتب العدد المناسب
+يسبق: _ ، 43;يلي: 49 ، _;يقع بين: 43 ، _ ، 45
+يسبق: _ ، 71;يلي: 72 ، _;يقع بين: 74 ، _ ، 76
+#٢- أستعمل خط الأعداد وأكمل الفراغ
+{L30,50}
+34 ، 35 ، _;43 ، _ ، 45;_ ، 34 ، 35
+37 ، _ ، 39;45 ، 46 ، _;_ ، 39 ، 40
+#٣- رتّب من الأصغر إلى الأكبر: 27 ، 25 ، 24 ، 26
+_ ، _ ، _ ، _`],
+['المقارنة بين عددين',`#١- أقارن وأختار > أو < أو =
+{b22} {b12} 22 {o} 12;{b12} {b12} 12 {o} 12;{b12} {b22} 12 {o} 22
+#٢- أقارن بين كل عددين
+92 {o} 92;89 {o} 98;81 {o} 50
+77 {o} 76;49 {o} 39;21 {o} 60
+٣- يقول محمد: إن 74 > 89 ويقول رائد: إن 89 > 74 . من منهما إجابته صحيحة؟ (محمد|رائد)`],
+['الأنماط ووصفها',`#١- أكمل كل نمط
+{*🟦2} {*🟦4} {*🟦6};2 ، _ ، _
+{*🟡8} {*🟡6} {*🟡4};8 ، _ ، _
+#٢- أكمل النمط (اكتب: أسطوانة أو كرة) ثم بالحروف
+🛢️ 🛢️ ⚽ 🛢️ 🛢️ ⚽ 🛢️ 🛢️ ⚽ _ _ _
+أ ب ب أ ب ب _ _ _
+#٣- املأ الفراغ في النمطين
+5 ، 10 ، 15 ، 20 ، _ ، _ ، _
+10 ، 20 ، 30 ، _ ، 50 ، _ ، _ ، 80`],
+['العد القفزي على لوحة المئة',`#١- أستعمل لوحة المئة (اضغط العدد لتلوينه)
+{H}
+أ- أعد ثلاثات: 30 ، 33 ، 36 ، _ ، _ ، _
+ب- أعد ستات: 24 ، 30 ، 36 ، _ ، _ ، _
+#٢- ما العدد التالي في النمط؟
+15 🏀 20 🏀 25 🏀 30 🏀 _
+10 🏀 20 🏀 30 🏀 40 🏀 _
+100 🏀 200 🏀 300 🏀 400 🏀 _
+#٣- املأ الفراغ ثم اكتب العد القفزي
+44 ، 46 ، 48 ، _ العد بـ _;30 ، _ ، 50 ، 60 ، _ العد بـ _`],
+['استرجاع ما سبق دراسته (٢)',`#١- اكتب الآحاد والعشرات
+75 = ${C};_ + _ = _
+#٢- ${PV}
+{b63} 6~3~ (3|30);{b51} ~5~1 (5|50)
+#٣- ${WR}
+واحد وخمسون: _;23 : _
+45 : _;ثلاثة وستون: _
+#٤- ${ES}
+{*⚽22} (20|50);{*⚽14} (10|60)`],
+['الجمع بأي ترتيب والجمع مع الصفر',`#${AD}
+🁓 ${EQ('2+3,4+0')}
+${EQ('3+2,0+4')}
+${V('3+5,5+3')}
+${EQ('5+1,2+6,7+3')}
+${EQ('8+3,3+4,9+2')}
+${EQ('7+5,5+7,3+9')}`],
+['الجمع بالعد التصاعدي',`#أعد تصاعديًا مستعينًا بخط الأعداد
+{L0,12}
+${EQ('6+1,4+3,3+9')}
+${EQ('1+7,5+2,7+2')}
+${EQ('2+3,6+3,5+0')}
+${V('1+9,8+0,4+2')}
+${V('9+2,1+3,3+5')}`],
+['أمثّل المسألة لأحلها',`١- رأت مريم في المتنزه صقرًا و4 حمامات وعصفورين. كم حمامة رأت؟ _ حمامات
+٢- في الموقف 7 سيارات، خرجت 4 سيارات ودخلت سيارتان. كم أصبح في الموقف؟ _ سيارات
+٣- يوجد 4 بطات خارج البحيرة و5 بطات في البحيرة. ما عدد البط جميعه؟
+{*🦆5};{*🦆4}
+_ بطات
+٤- عدد بين 26 و 29 ورقم آحاده 7 ما العدد؟ _
+٥- في ثلاجتنا 4 تفاحات و19 برتقالة. ما عدد البرتقالات الزائدة على عدد التفاحات؟ _`],
+['جمع العدد ونفسه',`#١- ${AD}
+${V('2+2,5+5')}
+#٢- ${AD} ثم أحوط حقائق جمع العدد ونفسه
+${V('1+1,4+5,5+5')}
+(1 + 1|4 + 5|5 + 5)
+#٣- ${AD}
+${V('6+6,7+7')}
+${V('7+4,3+5')}
+${V('8+8,4+4')}
+رسم طلال 8 صور في المدرسة و8 صور في المنزل. كم صورة رسم؟ _ + _ = _`],
+['استرجاع ما سبق دراسته (٣)',`#أجد ناتج الجمع مستخدمًا خط الأعداد
+{L0,12}
+${EQ('2+2,4+7,1+5')}
+${EQ('3+1,4+4,6+2')}
+${EQ('4+5,4+6,3+7')}
+${EQ('6+2,7+3,6+6')}
+حفظت كريمة 6 سور من القرآن الكريم، وحفظت أختها 6 سور أخرى. كم سورة حفظت الأختان؟ _ + _ = _`],
+['حقائق جمع العدد ونفسه',`#${AD}
+${V('2+2,4+7,1+5')}
+${V('9+9,5+6,8+10')}
+${V('7+6,8+9,6+6')}
+${V('8+8,8+9,8+7')}
+حصل فراس على 8 ريالات من والده، وحصل أخوه محمود على أكثر من ذلك بريال. اكتب جملة عددية تبين ما حصل عليه الاثنان.
+_ + _ = _ ريالًا`],
+['يكوّن عشرة لإيجاد ناتج الجمع',`#١- أكوّن العدد 10 لأجد ناتج الجمع
+6+9 = _;_ = 10 + _
+8+6 = _;_ = 10 + _
+7+4 = _;_ = 10 + _
+6+7 = _;_ = 10 + _
+9+3 = _;_ = 10 + _
+٢- صنع علي 8 نماذج لطائرات في شهر المحرم، ثم صنع 6 نماذج أخرى في شهر صفر. ما مجموع النماذج؟ _ = _ + _`],
+['يعيد ترتيب الأعداد ليسهل جمعها',`#١- أجد ناتج الجمع
+{v5+5+5};{v7+3+6};{v8+3+8};{v9+1+4};{v7+6+6}
+{v9+1+5};{v5+4+6};{v4+3+4};{v8+0+2};{v4+5+4}
+٢- عندي 4 ملصقات عليها صورة الدب و6 عليها صورة الذئب و8 عليها صورة الثعلب. كم ملصقًا عندي؟ _ + _ + _ = _ ملصقًا`],
+['يختار خطة مناسبة لحل المسألة',`١- حسين طالب مجتهد حصل على هدايا من ثلاثة معلمين: معلم الرياضيات أعطاه 3 هدايا، ومعلم اللغة العربية 8 هدايا، ومعلم العلوم هديتين. كم هدية حصل عليها؟
+_ + _ + _ = _ هدية
+٢- اشترى أبي كتبًا جديدة: وضع 8 كتب على الرف الأول، وكتابين على الرف الثاني، و8 كتب على الرف الثالث. كم كتابًا اشترى؟
+_ + _ + _ = _ كتابًا
+٣- عند أحمد قميصان أزرقان و3 قمصان أبيض و7 قمصان مخططة. فكم قميصًا عنده؟
+_ + _ + _ = _ قميصًا`],
+['استرجاع ما سبق دراسته (٤)',`#١- أجد ناتج الجمع
+${EQ('2+0,5+3,3+4')}
+${EQ('0+2,3+5,4+3')}
+#٢- أكمل الجمل: (جمع العدد ونفسه / عددين مضافين / ناتج الجمع / تكوين العشرة)
+أ- يسمى العددان 4 و5 في الجملة العددية 4 + 5 = 9: _
+ب- عندما أجمع عددين أجد: _
+ج- جمع العددين المضافين المتساويين يسمى: _
+د- إحدى طرائق إيجاد ناتج الجمع هي: _
+#٣- أجد ناتج الجمع مستخدمًا خط الأعداد
+{L0,20}
+${EQ('6+6,4+9,5+7')}
+${EQ('0+3,7+10,7+5')}`],
+['الطرح بالعد التنازلي على خط الأعداد',`#١- أطرح
+${EQ('5-3,6-4')}
+${EQ('9-4,7-3')}
+#٢- أطرح بالعد التنازلي مستعملًا خط الأعداد
+{L0,20}
+${EQ('9-4,4-3')}
+${EQ('7-0,8-5')}
+${EQ('11-0,7-7')}
+${EQ('6-2,12-4')}
+${EQ('7-3,8-3')}`],
+['طرح الصفر وطرح عدد من نفسه',`#١- أطرح بوضع علامة × على عدد الصور التي أطرحها
+{*🍂5};{*🍎9};{*🍐6}
+${EQ('5-0,5-5')}
+${EQ('9-0,6-0')}
+${EQ('9-9,6-6')}
+${V('7-1,9-0,8-8')}
+${V('6-6,9-1,9-3')}`],
+['الطرح باستعمال حقائق جمع العدد ونفسه',`#١- أطرح مستعملًا حقائق جمع العدد ونفسه
+${EQ('7+7,5+5')}
+${EQ('14-7,10-5')}
+${EQ('7-7,8-3')}
+${EQ('12-6,11-3')}
+${EQ('4-0,8-4')}
+${V('5-3,10-2,4-0')}
+٢- قطف أبي 16 تفاحة، فاستعملت أمي 8 تفاحات منها لعمل فطيرة. فكم تفاحة بقيت؟ _ − _ = _ تفاحات`],
+['حل المسألة بالتخمين والتحقق',`١- يبيع أحد المتاجر البيض في أطباق سعتها بالترتيب: 6 ، 9 ، 12 بيضة. إذا اشترت جميلة طبقين مجموع ما فيهما 21 بيضة، فأي الطبقين اشترت؟ _ و _
+٢- جمعت سميرة 15 صورة في العطلة الصيفية. إذا كان في الألبوم 3 صفحات فارغة، فكم صورة تضع في كل صفحة بالتساوي؟ _
+٣- قطف جدي 16 تفاحة، وأراد أن يوزعها على أحفاده الأربعة بالتساوي. فكم تفاحة سيعطي كل واحد منهم؟ _
+٤- تريد شيماء أن تكتب 21 وصفة طعام في 3 صفحات بالتساوي. فكم وصفة ستكتب في كل صفحة؟ _`],
+['الطرح باستعمال حقائق الجمع',`#١- أجد ناتج الطرح باستعمال حقائق الجمع
+${EQ('4+7,3+6')}
+${EQ('11-7,9-6')}
+${EQ('5+8,6+8')}
+${EQ('13-5,14-8')}
+${V('4+9,13-4,8+8')}`],
+['إيجاد عدد مفقود في جملة جمع',`#١- أجد العدد المفقود
+9 + _ = 14;14 − 9 = _
+4 + 7 = _;12 − _ = 4
+#٢- أجد العدد المفقود
+6 + _ = 9;_ = 9 − 6
+3 + _ = 8;_ = 8 − 5
+2 + _ = 7;_ = 7 − 2
+٣- كان على الشاطئ 15 قاربًا، انطلق بعضها في البحر، وبقي على الشاطئ 9 قوارب. كم قاربًا انطلق في البحر؟ _ قوارب
+_ = 15 − 9;15 = _ + 9`],
+['مجموعة الحقائق المترابطة',`#١- أجد ناتج الطرح مستعملًا حقائق الجمع
+${EQ('3+5,4+6')}
+${EQ('8-5,10-6')}
+${EQ('8-3,10-4')}
+#٢- أكمل الحقائق المترابطة (مثلثات الأعداد: 12 ، 7 ، 5 / 11 ، 8 ، 3 / 10 ، 4 ، 6)
+${EQ('7+5,8+3,6+4')}
+${EQ('5+7,3+8,4+6')}
+${EQ('12-7,11-8,10-6')}
+${EQ('12-5,11-3,10-4')}
+(مثلث 10 ، 5 ، 5)
+${EQ('10-5,5+5')}`],
+['جمع البيانات وتنظيمها بإشارات العد',`#٢- عند سؤال طلاب فصل عن المواد المفضلة: عشرة طلاب يفضلون اللغة العربية، سبعة اجتماعيات، ثلاثة رياضيات، أربعة اللغة الإنجليزية. ارسم الإشارات بالقلم ✏️ ثم اكتب العدد
+اللغة العربية;العدد _
+الاجتماعيات;العدد _
+الرياضيات;العدد _
+اللغة الإنجليزية;العدد _`],
+['تمثيل البيانات بالصور من جدول الإشارات',`#١- أمثل جدول الإشارات بالصور: السيارة // ، الدراجة النارية /// ، الشاحنة //// (المفتاح: كل صورة تمثل صوتًا واحدًا). ارسم الصور بالقلم ✏️
+#٢- أجب
+أ- ما الوسيلة التي يفضلها أكبر عدد من الطلاب؟ _
+ب- كم يزيد عدد من اختاروا الشاحنة على من اختاروا السيارة؟ _
+ج- ما عدد الطلاب الذين صوتوا للوسائل الثلاث؟ _`],
+['التمثيل بالصور والإجابة عن الأسئلة',`#أولًا: حديقة الحيوانات
+القرد;{*🐒3}
+الببغاء;{*🦜5}
+الثعبان;{*🐍2}
+النمر;{*🐅1}
+١- كم يزيد عدد الببغاوات على عدد القرود؟ _ ببغاء
+٢- إذا أضيف ثعبانان فكم سيصبح عدد الثعابين والببغاوات؟ _
+#ثانيًا: الرياضة المفضلة (كل صورة تمثل استجابتين)
+كرة السلة;{*🏀5}
+الكرة الطائرة;{*🏐3}
+كرة القدم;{*⚽4}
+أ- كم شخصًا صوت لاختيار الرياضة المفضلة؟ _
+ب- كم شخصًا اختار كرة القدم؟ _`],
+['ينشئ جدولًا ليحل المسألة',`١- يتكون الريال من أربعة أرباع. إذا كان مع إسماعيل 3 ريالات فكم ربع ريال يكون معه؟ _ ربعًا
+٢- يمكن شراء 5 قطع حلوى مقابل ريال واحد. كم قطعة حلوى يمكن أن تشتري بـ 3 ريالات؟ _ قطعة
+٣- تستعمل خالتي ملعقتين صغيرتين من ملح الطعام لكل رغيف تخبزه. كم رغيفًا تخبز إذا استعملت 8 ملاعق؟ _ رغيفًا
+٤- طائرة صغيرة تتسع لـ 30 حقيبة. إذا كان يسمح للمسافر الواحد بحقيبتين، فكم مسافرًا يمكن أن تحمل الطائرة؟ _ مسافرًا`],
+['استرجاع ما سبق دراسته (٥)',`#النشاط المدرسي المفضل (كل رمز يمثل 3 استجابات)
+الرسم;{*🎨3}
+القراءة;{*📕6}
+الحاسوب;{*🖱️6}
+الرياضة;{*⚽5}
+١- ما النشاط الذي اختاره أقل عدد من الطلاب؟ _
+٢- ما عدد الطلاب الذين يفضلون القراءة؟ _ طالبًا
+٣- ما النشاطان اللذان حصلا على العدد نفسه من الاستجابات؟ _ و _
+٤- ما مجموع الطلاب الذين استجابوا للسؤال؟ _ طالبًا`],
+['تمثيل البيانات بالأعمدة من جدول الإشارات',`#اللعبة المفضلة
+كرة القدم;||||| ||||| ||;العدد _
+كرة السلة;||||| |||;العدد _
+كرة اليد;||||;العدد _
+١- ما اللعبة التي حصلت على أكثر الاستجابات؟ _
+٢- ما اللعبة الأقل شعبية؟ _
+٣- بكم يزيد عدد الذين يفضلون كرة القدم على عدد الذين يفضلون كرة اليد؟ _
+#ارسم التمثيل بالأعمدة في المساحة بالأسفل بالقلم ✏️
+٤- ما مجموع الطلاب الذين استجابوا لهذا المسح؟ _
+٥- أيهما أكثر عددًا: الذين يفضلون كرة القدم أم الذين يفضلون كرة السلة وكرة اليد معًا؟ _`],
+['الإجابة عن أسئلة اعتمادًا على التمثيل بالأعمدة',`#الشراب المفضل (عدد الطلاب)
+الحليب;{*🟦8}
+الماء;{*🟦6}
+عصير الليمون;{*🟦3}
+عصير البرتقال;{*🟦5}
+١- الشراب المفضل لأكثر الطلاب هو: _
+٢- عدد الذين يفضلون الحليب يزيد 5 على عدد الذين يفضلون عصير _
+٣- يفضل 13 طالبًا _ وعصير البرتقال
+٤- كم طالبًا أجاب عن سؤال المسح؟ _ طالبًا`],
+['الحدث الأكيد والحدث المستحيل',`#١- في الكيس 6 كرات سوداء وكرتان بيضاوان. أحوط الإجابة الصحيحة
+اختيار 4 كرات بيضاء: (أكيد|مستحيل)
+اختيار 5 كرات سوداء: (أكيد|مستحيل)
+اختيار كرة رمادية: (أكيد|مستحيل)
+#٢- أحوط الإجابة الصحيحة
+صف من 4 مثلثات 🔺: اختيار نجمة منه (أكيد|مستحيل)
+صف من 5 مربعات 🟦: اختيار مربع منه (أكيد|مستحيل)
+صف من 3 دوائر ⭕: اختيار مثلث منه (أكيد|مستحيل)`],
+['وصف الحوادث وفق إمكانية حدوثها',`#١- أضع 5 مكعبات زرقاء و4 مكعبات خضراء في كيس
+أكمل جدول الإشارات (ارسم الإشارات بالقلم ✏️)
+أزرق 🟦;العدد _
+أخضر 🟩;العدد _
+#ثانيًا: أحوط الإجابة الصحيحة
+١- سحب مكعب أخضر (أكثر إمكانية|أقل إمكانية) من سحب مكعب أزرق
+٢- سحب مكعب أزرق (أكثر إمكانية|أقل إمكانية) من سحب مكعب أخضر`],
+['يستعمل حقائق الجمع ليجمع العشرات',`#١- أجد ناتج الجمع مستعملًا النموذج
+3 عشرات + 1 عشرات = 4 عشرات;40 = 10 + 30
+5 عشرات + 2 عشرات = _ عشرات
+_ = _ + _
+#٢- أجد ناتج الجمع
+7 عشرات + 2 عشرات = _ عشرات;70 + 20 = _
+6 عشرات + 2 عشرات = _ عشرات;60 + 20 = _
+${V('20+40,40+30,30+40,20+60,50+30')}
+${V('30+30,20+40,80+10,10+60,20+70')}
+٣- لدى محمد 20 قطعة حلوى وأعطاه صديقه 10 قطع أخرى. كم قطعة حلوى لديه الآن؟ _ قطعة`],
+['يجمع بالعد التصاعدي',`#١- أجمع بالعد التصاعدي
+25 + 50 = _;14 + 40 = _
+#٢- أجد ناتج الجمع
+${V('47+40,73+20,42+50')}
+${EQ('28+40,65+30')}
+${EQ('38+1,76+2')}
+٣- كان عند أحمد 10 كرات، ثم حصل على 10 كرات أخرى كل يوم لمدة 3 أيام. كم كرة أصبح لديه الآن؟ _ كرة`],
+['يحل المسألة عكسيًا',`١- مع يوسف عدد من التفاح يزيد بمقدار 5 تفاحات عن عدد التفاح الذي مع مهند. إذا كان مع مهند 8 تفاحات، فكم عدد التفاحات التي مع يوسف؟
+#أفهم ← أخطط ← أحل ← أتحقق (اكتب بالقلم ✏️)
+عدد التفاح مع مهند = _ تفاحات
+عدد التفاح مع يوسف = _ + _ = _ تفاحة
+٢- في مزرعة سعاد عدد من الأرانب يزيد بمقدار 7 على عدد الأرانب في مزرعة ليلى. إذا كان في مزرعة ليلى 12 أرنبًا فكم أرنبًا في مزرعة سعاد؟
+عدد الأرانب في مزرعة ليلى = _ أرنبًا
+عدد الأرانب في مزرعة سعاد = _ + _ = _ أرنبًا`],
+['يجمع عددًا من رقمين إلى عدد من رقم أو رقمين',`#١- أجد ناتج الجمع (اكتب الرفع في الدائرة)
+${V('15+3,22+45,47+13')}
+${V('44+2,32+3,4+55')}
+${V('72+4,81+13,17+55')}
+${V('12+34,54+32,90+1')}`],
+['يجد ناتج الجمع بإعادة التجميع',`#١- أجمع الآحاد وأجمع العشرات ثم أكتب الناتج
+24 + 7: _ آحاد و _ عشرات;نعيد التجميع؟ (نعم|لا);الناتج _
+36 + 8: _ آحاد و _ عشرات;نعيد التجميع؟ (نعم|لا);الناتج _
+28 + 5: _ آحاد و _ عشرات;نعيد التجميع؟ (نعم|لا);الناتج _
+47 + 4: _ آحاد و _ عشرات;نعيد التجميع؟ (نعم|لا);الناتج _
+٢- إذا كان لديك 27 تفاحة و15 تفاحة أخرى، فكم يكون المجموع؟ المجموع هو _ تفاحة
+٣- أحمد لديه 34 كتابًا، واشترى 28 كتابًا آخر. لاحقًا قدّم لسامي 17 كتابًا. كم كتابًا بقي لدى أحمد؟
+عدد الكتب بعد الشراء _ كتابًا
+عدد الكتب المتبقية _ كتابًا`],
+['اختبار منتصف الفصل الخامس',`#١- أجد ناتج الجمع
+3 عشرات + 5 عشرات = _ عشرات;30 + 50 = _
+2 عشرات + 6 عشرات = _ عشرات;20 + 60 = _
+#٢- أجمع بالعد التصاعدي
+${EQ('2+30,35+4')}
+${EQ('34+5,15+2')}
+${EQ('34+20,22+20')}
+${EQ('55+10,11+40')}
+#٣- أجد ناتج الجمع
+${EQ('16+7,14+5')}
+${EQ('24+5,22+45')}
+${EQ('66+4,35+12')}
+${EQ('58+6,27+4')}
+٤- قرأ نواف قصة في 5 أيام، وقرأ كل يوم 10 صفحات. فكم عدد صفحات القصة؟ _ صفحة`],
+['يجمع عددًا من رقم واحد وعددًا من رقمين مع إعادة التجميع',`#١- أجد ناتج الجمع (اكتب الرفع في الدائرة)
+${V('17+5,32+2,36+3')}
+${V('18+7,67+4,89+6')}
+${V('25+8,35+6,49+9')}
+${V('67+1,33+7,47+7')}`],
+['يجمع عددين يتكون كل منهما من رقمين بإعادة التجميع',`#١- أجد ناتج الجمع (اكتب الرفع في الدائرة)
+${V('58+24,13+15,16+15')}
+${V('71+13,14+18,22+18')}
+${V('16+25,31+39,29+45')}
+٢- وجدت سارة أن لديها 48 كرة في حقيبتها، واشترت 37 كرة أخرى. كم كرة أصبحت لديها الآن؟ _ كرة`],
+['يقدّر ناتج الجمع',`#١- أقرّب إلى أقرب عشرة ثم أقدّر ناتج الجمع
+54 + 15 ≈ _ + _ = _;34 + 37 ≈ _ + _ = _
+24 + 19 ≈ _ + _ = _;17 + 17 ≈ _ + _ = _
+58 + 29 ≈ _ + _ = _;32 + 41 ≈ _ + _ = _
+#٢- أجيب كالمثال: قدّر ناتج الجمع بين 48 و37: قرّب 48 إلى 50 و37 إلى 40 ثم أجمع 50 + 40 = 90
+قدّر ناتج الجمع بين 63 و29: أقرّب 63 إلى _ و29 إلى _ ثم أجمع _ + _ = _
+قدّر ناتج الجمع بين 75 و28: أقرّب 75 إلى _ و28 إلى _ ثم أجمع _ + _ = _
+قدّر ناتج الجمع بين 54 و41: أقرّب 54 إلى _ و41 إلى _ ثم أجمع _ + _ = _`],
+['يجمع ثلاثة أعداد يتكون كل منها من رقمين على الأكثر',`#١- أجد ناتج الجمع (اكتب الرفع في الدائرة)
+${V('26+45+24,52+23+18,23+33+43')}
+${V('29+41+20,47+36+16,38+34+20')}
+#٢- أجد ناتج الجمع
+${EQ('15+24+31,22+35+41')}
+${EQ('18+27+45,19+28+34')}
+٣- في حديقة حيوانات يوجد 34 طائرًا في القفص الأول، و28 طائرًا في القفص الثاني، و21 طائرًا في القفص الثالث. كم عدد الطيور في الأقفاص الثلاثة مجتمعة؟ _ طائرًا`],
+['اختبار الفصل الخامس',`#١- أجد ناتج جمع العشرات
+${EQ('30+50,40+10')}
+${EQ('70+20,20+60')}
+#٢- أجمع بالعد التصاعدي
+${EQ('35+10,40+44')}
+${EQ('70+20,63+30')}
+${EQ('11+37,12+5')}
+${EQ('33+4,63+15')}
+#٣- أجد ناتج الجمع بإعادة التجميع
+${EQ('16+7,24+8')}
+${EQ('58+5,77+4')}
+${EQ('25+6,17+9')}
+#٤- أقدّر ناتج الجمع
+22 + 25 ≈ _ + _ = _;35 + 27 ≈ _ + _ = _`],
+['يطرح العشرات باستعمال حقائق الطرح',`#١- أستعمل حقائق الطرح لأجد ناتج الطرح
+5 عشرات − 4 عشرات = _ عشرات;50 − 40 = _
+${V('90-80,80-60,70-40')}
+${V('60-20,50-20,40-10')}
+${EQ('60-40,30-10')}
+${EQ('70-30,40-30')}
+٢- اشترى أحمد 50 كرة وأعطى أصدقاءه 20 كرة للعب. كم كرة بقيت معه؟ _ كرة`],
+['يطرح بالعد التنازلي',`#١- أطرح بالعد التنازلي
+${V('35-3,46-20,78-4')}
+${V('77-50,84-1,93-40')}
+${EQ('55-4,60-30')}
+${EQ('66-3,60-2')}
+${EQ('77-5,97-60')}
+${EQ('36-20,36-2')}
+٢- عند أحمد 13 لعبة، أعطى أخاه 5 ألعاب. كم لعبة بقيت معه؟ _ لعب`],
+['يطرح عددًا من رقم أو رقمين من عدد من رقمين بدون إعادة التجميع',`#١- أجد ناتج الطرح
+${V('16-4,62-30,35-13')}
+${V('28-5,86-6,67-6')}
+${EQ('55-3,75-4')}
+${EQ('40-20,92-12')}
+${EQ('66-13,72-26')}
+٢- عند عامر 65 كتابًا، أعار منها 15 كتابًا لأصدقائه. كم كتابًا بقي معه؟ _ كتابًا`],
+['يجد ناتج الطرح بإعادة التجميع',`#١- أجد ناتج الطرح (اضغط على الرقم لشطبه واكتب في الدائرة)
+${V('32-3,73-4,54-5')}
+${V('96-7,85-6,67-8')}
+${EQ('75-6,66-7')}
+${EQ('90-3,47-8')}
+${EQ('73-4,88-9')}
+٢- كانت لدى سلمى 42 قطعة حلوى، أكلت منها 27 قطعة. كم قطعة حلوى بقيت مع سلمى؟ _ قطعة`],
+['يكتب جملة عددية ليحل المسألة',`١- كان مع سامي 8 كرات، واشترى 5 كرات جديدة. كم كرة أصبح مع سامي؟
+#أفهم ← أخطط ← أحل ← أتحقق (اكتب بالقلم ✏️)
+أحل: _ + _ = _
+٢- لدى ليلى 9 زهور، وأعطت صديقتها 3 زهور. كم زهرة بقيت مع ليلى؟
+أحل: _ − _ = _`],
+['اختبار منتصف الفصل السادس',`#١- أجد ناتج الطرح
+${V('60-30,78-5,94-7')}
+#٢- أجد ناتج الطرح بالعد التنازلي
+${EQ('77-30,83-20')}
+${EQ('27-2,48-1')}
+#٣- أجد العدد المفقود
+7 + _ = 15;9 + _ = 18
+٤- أقرّب إلى أقرب عشرة ثم أقدّر ناتج الجمع: 32 + 38 ≈ _ + _ = _
+٥- في الصف 12 طفلًا وجاء إليهم 7 أطفال جدد. كم طفلًا أصبح في الصف؟ _ طفلًا`],
+['يطرح عددًا من رقم واحد من عدد من رقمين',`#١- أجد ناتج الطرح (اضغط على الرقم لشطبه واكتب في الدائرة)
+${V('55-7,38-5,63-9,90-8')}
+${V('43-1,62-8,78-9,19-4')}
+٢- كان لدى رامي 23 قلمًا، أعطى صديقه 5 أقلام. كم قلمًا بقي مع رامي؟ _ قلمًا
+٣- في مكتبة المدرسة 49 كتابًا، أخذ طالب 3 كتب للقراءة. كم كتابًا بقي في المكتبة؟ _ كتابًا`],
+['يطرح عددين كل منهما مكون من رقمين',`#١- أجد ناتج الطرح (اضغط على الرقم لشطبه واكتب في الدائرة)
+${V('43-25,67-28,53-19')}
+${V('84-37,82-56,65-28')}
+${V('34-16,56-35,31-15')}
+٢- في حديقة المدرسة 92 زهرة، قطف الأطفال منها 34 زهرة. كم زهرة بقيت في الحديقة؟ _ زهرة`],
+['يستعمل الجمع للتحقق من صحة ناتج الطرح',`#١- أجد ناتج الطرح ثم أتحقق مستعملًا الجمع
+{v37-15} التحقق: _ + _ = _;{v67-48} التحقق: _ + _ = _;{v52-36} التحقق: _ + _ = _
+{v48-18} التحقق: _ + _ = _;{v73-7} التحقق: _ + _ = _;{v82-68} التحقق: _ + _ = _
+{v35-10} التحقق: _ + _ = _;{v46-27} التحقق: _ + _ = _;{v64-25} التحقق: _ + _ = _
+٢- كان لدي 45 حبة من التفاح، أكلت منها 23 حبة. كم حبة بقيت لي؟
+الباقي = _ تفاحة
+التحقق = _ تفاحة`],
+['يقدّر ناتج الطرح',`#أقرّب إلى أقرب عشرة ثم أقدّر ناتج الطرح
+42 − 17 ≈ _ − _ = _;49 − 28 ≈ _ − _ = _;41 − 24 ≈ _ − _ = _
+41 − 22 ≈ _ − _ = _;56 − 36 ≈ _ − _ = _;93 − 75 ≈ _ − _ = _
+52 − 45 ≈ _ − _ = _;66 − 35 ≈ _ − _ = _;85 − 14 ≈ _ − _ = _`],
+['اختبار نهاية الفصل',`#١- أجد ناتج الطرح
+${V('70-20,80-30,60-40')}
+#٢- أطرح بالعد التنازلي
+${EQ('65-10,17-7,35-1')}
+${EQ('28-5,38-13,46-24')}
+#٣- أجد ناتج الطرح ثم أتحقق مستعملًا الجمع
+{v36-23} التحقق: _ + _ = _;{v57-16} التحقق: _ + _ = _;{v95-14} التحقق: _ + _ = _
+#٤- أقرّب إلى أقرب عشرة ثم أقدّر ناتج الجمع
+42 + 51 ≈ _ + _ = _;65 + 46 ≈ _ + _ = _`]];
+const tok=s=>s.replace(/\{b(\d+)(?:,(\d+))?\}|\{\*(.+?)(\d+)\}|\{v(\d+)([+\-])(\d+)(?:\+(\d+))?\}|\{L(\d+),(\d+)\}|\{H\}|\{o\}|\(([^()]*\|[^()]*)\)|~(\d)~|_/gu,(m,b,o,e,n,a,g,c,x,l,h,ch,u)=>{
+if(b){const t=o?0:b/10|0,k=o?+o:b%10;return `<span class="b">${rep(t,'<span class="t"></span>')}<span class="o">${rep(k,'<i></i>')}</span></span>`}
+if(e)return `<div class="e">${rep(+n,e)}</div>`;
+if(a){const sub=g=='-',big=a.length>1,k=(sub&&big)?'<span class="cc"><textarea maxlength="2"></textarea></span><span class="cc"><textarea maxlength="2"></textarea></span><span></span>':(!sub&&[a,c,x].some(t=>t&&t.length>1))?'<span class="cc"><textarea maxlength="1"></textarea></span><span></span><span></span>':'',z=(sub&&big)?' class="bz"':(!sub&&[a,c,x].some(t=>t&&t.length>1))?' class="bz ad"':'',d=(x,q='')=>`<b${q}>${x.length>1?x[0]:''}</b><b${q}>${x.at(-1)}</b>`;return `<span class="v"><small>عشرات</small><small>آحاد</small><span></span>${k}${d(a,z)}<span></span>${d(c)}${x?'<span></span>'+d(x):''}<b>${g=='-'?'−':'+'}</b><input inputmode="numeric" maxlength="2"></span>`}
+if(l)return `<div class="line">${[...Array(h-l+1)].map((_,i)=>`<span>${+l+i}</span>`).join('')}</div>`;
+if(m=='{H}')return `<div class="h">${[...Array(100)].map((_,i)=>`<b>${i+1}</b>`).join('')}</div>`;
+if(m=='{o}')return '<button class="cmp">؟</button>';
+if(ch)return ch.split('|').map(x=>`<button class="ch">${x}</button>`).join(' ');
+if(u)return `<u>${u}</u>`;return '<input>'});
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const main=document.querySelector('main'),sel=document.getElementById('sel');
+P.forEach(([t,body],i)=>{
+main.insertAdjacentHTML('beforeend',`<section class="pg"><header><div>المملكة العربية السعودية<br>وزارة التعليم<br>إدارة التعليم بمنطقة عسير<br>مدرسة أبي بن كعب الابتدائية</div><div class="logo"></div><div><label>الاسم: <input></label><label>الصف: <input></label></div></header><h2>${t}</h2>${body.split('\n').map(r=>r[0]=='#'?`<h3>${tok(r.slice(1))}</h3>`:`<div class="row">${r.split(';').map(c=>`<div class="cell">${tok(c)}</div>`).join('')}</div>`).join('')}<div class="pad">مساحة للكتابة والرسم ✏️</div><canvas></canvas></section>`);
+sel.add(new Option((i+1)+'- '+t,i))});
+const w=document.createTreeWalker(main,4);let n;while(n=w.nextNode())n.data=n.data.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const pages=[...main.children],ink=get('ink')||{},ans=get('ans')||{};let cur=0,mode='';
+function paint(){const c=pages[cur].querySelector('canvas'),p=pages[cur];c.width=p.clientWidth;c.height=p.clientHeight;const x=c.getContext('2d');x.lineCap=x.lineJoin='round';
+(ink[cur]||[]).forEach(s=>{x.globalCompositeOperation=s.c=='x'?'destination-out':'source-over';x.strokeStyle=s.c;x.lineWidth=s.c=='x'?28:3.5;x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.lineTo(...s.p.at(-1));x.stroke()})}
+function show(i){cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>p.classList.toggle('cur',j==cur));sel.value=cur;paint();scrollTo(0,0)}
+const fit=()=>main.style.zoom=Math.min(1,document.documentElement.clientWidth/730);
+const els=[...main.querySelectorAll('input,.ch,.cmp,.h b')];
+els.forEach((e,i)=>{const v=ans[i];if(e.tagName=='INPUT'){e.value=v||'';e.oninput=()=>{ans[i]=e.value;set('ans',ans)}}else{if(e.className=='cmp'){if(v)e.textContent=v}else if(v)e.classList.add('on');
+e.onclick=()=>{if(e.className=='cmp'){const o=['>','<','='];ans[i]=e.textContent=o[(o.indexOf(e.textContent)+1)%3]}else ans[i]=e.classList.toggle('on');set('ans',ans)}}});
+const K=`2,5,52,1,8,81,9,1,19
+30,40,3,50,9,10
+محمد,سامي,سهيل,الثالث/3/ثالثا
+12,اثنا عشر/اثني عشر,70,60,37,25,ثمانية وسبعون,ثلاثة عشر,نعم,نعم
+20,10,30,20,20,40
+10,20,لا,41,واحد وأربعون,4,أربعة,فيصل
+42,50,44,70,73,75,36,44,33,38,47,38,24,25,26,27
+>,=,<,=,<,>,>,>,<,رائد
+4,6,6,4,أسطوانة/🛢️,أسطوانة/🛢️,كرة/⚽,أ,ب,ب,25,30,35,40,60,70
+39,42,45,42,48,54,35,50,500,50,2,40,70,10
+5,7,75,70/5,^70/5,75,3,50,51,ثلاثة وعشرون,خمسة وأربعون,63,20,10
+5,4,5,4,8,8,6,8,10,11,7,11,12,12,12
+7,7,12,8,7,9,5,9,5,10,8,6,11,4,8
+4,5,9,27,15
+4,10,2,9,10,1+1&5+5,12,14,11,8,16,8,8,8,16
+4,11,6,4,8,8,9,10,10,8,10,12,6,6,12
+4,11,6,18,11,18,13,17,12,16,17,15,8/9,^8/9,17
+15,15,5,14,14,4,11,11,1,13,13,3,12,12,2,14,8/6,^8/6
+15,16,19,14,19,15,15,11,10,13,4/6/8,4/6/8,4/6/8,18
+3/8/2,3/8/2,3/8/2,13,8/2,8/2,8/2,18,2/3/7,2/3/7,2/3/7,12
+2,8,7,2,8,7,عددان مضافان,ناتج الجمع,جمع العدد ونفسه,تكوين العشرة,12,13,12,3,17,12
+2,2,5,4,5,1,7,3,11,0,4,8,4,5
+5,0,9,6,0,0,6,9,0,0,8,6
+14,10,7,5,0,5,6,8,4,4,2,8,4,16,8,8
+9/12,^9/12,5,4,7
+11,9,4,3,13,14,8,6,13,9,16
+5,5,11,8,3,3,5,3,5,5,6,6,6
+8,10,3,4,5,6,12,11,10,12,11,10,5,3,4,7,8,6,5,10
+10,7,3,4
+الشاحنة,3,10
+2,9,24,8
+12,15,4,15
+الرسم,18,القراءة/الحاسوب,^القراءة/الحاسوب,60
+12,8,4,كرة القدم,كرة اليد,8,24,متساويان
+الحليب,الليمون/عصير الليمون,الحليب,22
+مستحيل,أكيد,مستحيل,مستحيل,أكيد,مستحيل
+5,4,أقل إمكانية,أكثر إمكانية
+7,70,50/20,^50/20,9,90,8,80,60,70,70,80,80,60,60,90,70,90,30
+75,54,87,93,92,68,95,39,78,40
+8,8,5,13,12,12,7,19
+18,67,60,46,35,59,76,94,72,46,86,91
+11,2,نعم,31,14,3,نعم,44,13,2,نعم,33,11,4,نعم,51,42,62,45
+8,80,8,80,32,39,39,17,54,42,65,51,23,19,29,67,70,47,64,31,50
+22,34,39,25,71,95,33,41,58,68,40,54
+82,28,31,84,32,40,41,70,74,85
+50,20,70,30,40,70,20,20,40,20,20,40,60,30,90,30,40,70,60,30,60,30,90,80,30,80,30,110,50,40,50,40,90
+95,93,99,90,99,92,70,98,90,81,83
+80,50,90,80,45,84,90,93,48,17,37,78,23,32,63,81,31,26,20,30,50,40,30,70
+1,10,10,20,30,40,30,30,20,20,40,10,30
+32,26,74,27,83,53,51,30,63,58,72,37,16,34,8
+12,32,22,23,80,61,52,71,20,80,53,46,50
+29,69,49,89,79,59,69,59,87,39,69,79,15
+8,5,13,9,3,6
+30,73,87,47,63,25,47,8,9,30,40,70,19
+48,33,54,82,42,54,69,15,18,46
+18,39,34,47,26,37,18,21,16,58
+22,22/15,^22/15,37,19,19/48,^19/48,67,16,16/36,^16/36,52,30,30/18,^30/18,48,66,66/7,^66/7,73,14,14/68,^14/68,82,25,25/10,^25/10,35,19,19/27,^19/27,46,39,39/25,^39/25,64,22,45
+40,20,20,50,30,20,40,20,20,40,20,20,60,40,20,90,80,10,50,50,0,70,40,30,90,10,80
+50,50,20,55,10,34,23,25,22,13,13/23,^13/23,36,41,41/16,^41/16,57,81,81/14,^81/14,95,40,50,90,70,50,120`.split('\n');
+const norm=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\u064B-\u0652ـ\uFE0F]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+pages.forEach((p,i)=>{const k=K[i].split(',');let j=-1,prevIn;
+[...p.querySelectorAll('.row input,.row .cmp,.row .ch')].map(e=>{if(!(e.matches('.ch')&&e.previousElementSibling?.matches('.ch')))j++;return[e,k[j]]}).forEach(([e,key])=>{if(!key)return;
+const m=document.createElement('span');m.className='m';e.after(m);
+const pair=key[0]=='^'?prevIn:null,ok=key.replace('^','').split(/[\/&]/).map(norm);
+if(e.tagName=='INPUT'){prevIn=e;if(/[ء-ي]/.test(key))e.style.width='160px'}
+const check=()=>{const v=e.tagName=='INPUT'?e.value:e.matches('.cmp')?(e.textContent=='؟'?'':e.textContent):e.matches('.on')?e.textContent:'';
+const good=ok.includes(norm(v))&&!(pair&&norm(pair.value)==norm(v));m.textContent=v.trim()?(good?'✔':'✘'):'';m.style.color=good?'#0a8f4c':'#d11a2a'};
+if(e.tagName=='INPUT'){e.addEventListener('input',()=>m.textContent='');e.addEventListener('change',check)}
+else e.addEventListener('click',()=>{if(e.matches('.ch.on')&&!key.includes('&'))for(const o of e.parentNode.querySelectorAll('.ch'))if(o!=e&&o.matches('.on'))o.click();
+e.parentNode.querySelectorAll('.ch,.cmp').forEach(x=>x.dispatchEvent(new Event('chk')))});
+e.addEventListener('chk',check);check()})});
+main.querySelectorAll('.v input').forEach(inp=>{inp.style.display='none';
+const box=[0,1].map(i=>{const t=document.createElement('textarea');t.rows=1;t.maxLength=1;t.inputMode='numeric';t.setAttribute('aria-label',i?'آحاد':'عشرات');inp.before(t);return t});
+const v=[...inp.value.trim()];box[1].value=v.pop()||'';box[0].value=v.pop()||'';
+box.forEach(t=>{t.oninput=()=>{inp.value=box[0].value+box[1].value;inp.dispatchEvent(new Event('input'))};
+t.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();t.blur()}};
+t.onblur=e=>{if(!box.includes(e.relatedTarget))inp.dispatchEvent(new Event('change'))}})});
+main.addEventListener('click',e=>{const b=e.target.closest('.bz');if(!b)return;const v=b.closest('.v'),i=[...v.querySelectorAll('.bz')].indexOf(b),ad=b.classList.contains('ad');if(ad&&i)return;b.classList.toggle(ad?'hl':'x');v.querySelectorAll('.cc')[i].classList.toggle('on')});
+main.addEventListener('input',e=>{const t=e.target;if(/^(INPUT|TEXTAREA)$/.test(t.tagName)&&/\d/.test(t.value))t.value=t.value.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])},true);
+let rt;reset.onclick=()=>{if(reset.dataset.s){try{localStorage.removeItem('ans');localStorage.removeItem('ink')}catch(e){}location.reload();return}reset.dataset.s=1;reset.textContent='⚠️ اضغط مرة أخرى للتأكيد';clearTimeout(rt);rt=setTimeout(()=>{delete reset.dataset.s;reset.textContent='🔄 بدء من جديد'},4000)};
+let s=null;const pt=(e,c)=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+main.onpointerdown=e=>{if(e.target.tagName!='CANVAS')return;e.target.setPointerCapture(e.pointerId);s={c:mode,p:[pt(e,e.target)]};(ink[cur]=ink[cur]||[]).push(s);paint()};
+main.onpointermove=e=>{if(s){s.p.push(pt(e,pages[cur].querySelector('canvas')));paint()}};
+main.onpointerup=main.onpointercancel=()=>{if(s){s=null;set('ink',ink)}};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.body.classList.toggle('draw',!!mode);document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x==b))});
+prev.onclick=()=>show(cur-1);next.onclick=()=>show(cur+1);sel.onchange=()=>show(+sel.value);
+undo.onclick=()=>{(ink[cur]||[]).pop();set('ink',ink);paint()};clr.onclick=()=>{ink[cur]=[];set('ink',ink);paint()};
+const logo=src=>document.querySelectorAll('.logo').forEach(l=>l.innerHTML=`<img src="${src}" alt="شعار وزارة التعليم">`);
+logo('data:image/png;base64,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');
+
+addEventListener('resize',fit);fit();show(0);
+</script></body></html>
