@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أوراق العمل التفاعلية</title>
+<meta name="claude:search" content="أوراق عمل تفاعلية للغة الإنجليزية واللغة العربية. يختار الطالب الإجابات ثم يصحح الورقة فتظهر الإجابات الصحيحة والخاطئة والدرجة.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e8eef4;--paper:#fff;--ink:#17263c;--line:#c5d2e0;--blue:#1d5fa8;--ok:#14804a;--no:#c0392b;--okbg:#e2f4ea;--nobg:#fbe7e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101824;--paper:#19243a;--ink:#e9eff7;--line:#34445e;--blue:#6cabef;--ok:#55d394;--no:#ff8a7a;--okbg:#153d2c;--nobg:#47222a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101824;--paper:#19243a;--ink:#e9eff7;--line:#34445e;--blue:#6cabef;--ok:#55d394;--no:#ff8a7a;--okbg:#153d2c;--nobg:#47222a}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,Tahoma,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--paper);border-bottom:3px double var(--blue);padding:8px 12px;z-index:5}
+.bar{max-width:820px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,select{font:inherit;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:4px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper);font-weight:800}
+#check{background:var(--ok);border-color:var(--ok);color:var(--paper);font-weight:800;margin-inline-start:auto}
+#score{width:100%;font-weight:800;color:var(--blue)}
+main{max-width:820px;margin:16px auto;padding:0 10px}
+section{background:var(--paper);border:3px double var(--line);padding:16px}
+h2{font-size:1.15rem;color:var(--blue);border-bottom:1.5px solid var(--line);margin:22px 0 8px}
+.q{padding:8px;border-radius:8px;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+.opts button{text-align:start}
+.q.ok{background:var(--okbg)}.q.no{background:var(--nobg)}
+.m{font-weight:800}.ok .m{color:var(--ok)}.no .m{color:var(--no)}
+.pic{font-size:3rem}
+input{max-width:100%;box-sizing:border-box}
+input.wide{width:100%}
+</style></head><body>
+<header><div class="bar">
+<button data-t="en" aria-pressed="true">اللغة الإنجليزية</button>
+<button data-t="ar" aria-pressed="false">اللغة العربية</button>
+<button id="check">✔ صحّح الورقة</button>
+<button id="reset">إعادة الحل</button>
+<input id="name" placeholder="اسم الطالب" aria-label="اسم الطالب">
+<div id="score" role="status"></div>
+</div></header>
+<main><section id="en" dir="ltr"></section><section id="ar" hidden></section></main>
+<script>
+const $=s=>document.querySelector(s);
+let box;
+const add=(h)=>box.insertAdjacentHTML('beforeend',h);
+const head=t=>add(`<h2>${t}</h2>`);
+// choice: "question|opt|opt|...|correctIndex"
+function mc(list,start=1){list.trim().split('\n').forEach((l,i)=>{const p=l.split('|'),a=p.pop(),q=p.shift();
+add(`<div class="q" data-a="${a}"><div>${start+i}. ${q} <span class="m"></span></div><div class="opts">${p.map((o,j)=>`<button data-i="${j}" aria-pressed="false">${o}</button>`).join('')}</div></div>`)})}
+// written: [question, accepted answers separated by /, extra html, wide]
+function wr(list){list.forEach(([q,a,x='',w])=>add(`<div class="q" data-w="${a}">${x}<div>${q} <span class="m"></span></div><input class="${w?'wide':''}" autocomplete="off" aria-label="answer"></div>`))}
+
+box=$('#en');
+head('1. Reading Comprehension');
+add('<p>My name is Sam. I have a brother named James. <u>We</u> live in a big house. I have a dog. Its name is Fitch. My dad\'s name is David. My mother\'s name is Lena. My father is a teacher, and my mother is a nurse. I like chicken, cheese, and corn. James loves hamburgers. We usually hang out on Tuesday and Friday. I love my family.</p>');
+mc(`There are ……. members in Sam’s family.|3|4|6|8|1
+Sam’s mother works in the ……|school|store|hospital|bank|2
+Sam’s brother likes to eat ……|cheese|fish|doughnut|hamburgers|3
+“Hang out” means: …… with someone in a place.|spend time|sleep|study|read|0
+“We” in line 1 refers to:|Sam|Fitch|Sam’s family|Lena|2`);
+head('True or False');
+mc(`Sam has a pet.|True|False|0
+Lena is Sam’s sister.|True|False|1
+Sam and James are friends.|True|False|1
+Sam’s family lives in a small house.|True|False|1`);
+head('2. Grammar: choose the correct answer');
+mc(`Nada …… a nurse.|am|is|are|can|1
+Hala …… to the beach yesterday.|go|goes|went|going|2
+Rashed …… a novel now.|read|reads|reading|is reading|3
+This is the boy …… had an accident.|who|which|where|when|0
+Amal can’t stand …… in line.|wait|waits|to wait|waiting|3
+The bank is …… the hospital and the restaurant.|between|next to|near|on|0`);
+head('Do as shown between brackets');
+wr([['I would like (drink) some coffee. (Correct the verb)','to drink/i would like to drink some coffee','',1],
+['Nada bakes a cake. (Change into negative)',"nada doesn't bake a cake/nada does not bake a cake",'',1],
+['I don’t have …… time to cook dinner. (too / enough)',"enough/i don't have enough time to cook dinner",'',1]]);
+head('3. Vocabulary: write the word (ladder, elevator, onion, volcano)');
+wr([['','onion','<div class="pic">🧅</div>'],['','ladder','<div class="pic">🪜</div>'],['','elevator','<div class="pic">🛗</div>']]);
+head('Classify the words');
+['Headache|3','pilot|1','nervous|2','ice cream|0','call center|1'].forEach(s=>{const[w,a]=s.split('|');mc(`${w}|Dessert|Jobs|Feelings|Illnesses|${a}`)});
+head('Choose the correct answer');
+mc(`“I see” means:|I understand|I watch|I read|I cook|0
+The opposite of “boring”:|dangerous|easy|popular|interesting|3`);
+head('Circle the odd word');
+mc(`Methods of cooking|grilled|fried|sauce|steamed|2
+Calligraphy|Kufic|table|Thuluth|Naskh|1`);
+head('4. Orthography: complete the missing letter');
+wr([['The exam is not diffi_ult.','c/difficult'],['I like eating c_cumber salad.','u/cucumber'],['I’m sorry, but I’m bu_y right now.','s/busy'],['Columbus disco_ered America in 1492.','v/discovered'],['Have you ever watched this fi_m?','l/film']]);
+
+box=$('#ar');
+add('<div><b>ورقة عمل – اللغة العربية</b> | متوسطة صعبان | الصف ٢م | الفصل الأول ١٤٤٨ | الزمن: ساعتان<br>معلم/ة المادة: حنان البارقي</div>');
+head('السؤال الأول: اختر الإجابة الصحيحة (٥٦ درجة)');
+mc(`ما الحركة الأقوى في ترتيب قوة الحركات عند كتابة الهمزة المتوسطة؟|الكسرة|الضمة|الفتحة|السكون|0
+أي الكلمات كُتبت فيها الهمزة المتوسطة على ياء بشكل صحيح؟|فئة|فأة|فؤة|فءة|0
+تُرسم الهمزة المتوسطة مفردة على السطر إذا كانت مفتوحة وقبلها:|حرف مكسور|حرف مضموم|ألف مد أو واو مد|حرف ساكن صحيح|2
+أي الكلمات رُسمت همزتها المتوسطة مفردة على السطر؟|شبل|مروءة|المؤلمة|أوائل|1
+كيف تُرسم نقطة حرف النون المنفرد في خط الرقعة؟|منفصلة تماماً عن الحرف|متصلة بنهاية الحرف|أسفل الحرف|ثلاث نقاط متصلة|1
+يتميز حرف الياء (ي) في خط الرقعة مقارنة بالنسخ بأنه:|أكبر حجماً|أكثر تقوساً|أصغر حجماً وأقل تقوساً|ينزل كثيراً تحت السطر|2
+النقاط في حرف الياء المتصل في خط الرقعة تُرسم عادة:|منفصلة وواضحة|بشكل دوائر مفرغة|متصلة كشرطة قصيرة|تحت السطر بمسافة كبيرة|2
+ما الاسم المنصوب الذي يدل على زمن حدوث الفعل ويتضمن معنى (في)؟|ظرف المكان|ظرف الزمان|المفعول به|المفعول المطلق|1
+ما الاسم الذي يطلق على كل من ظرفي الزمان والمكان؟|المفعول فيه|المفعول لأجله|الحال|التمييز|0
+في جملة (توجد اليوم أنواع صغيرة من أجهزة رسم القلب)، ما نوع كلمة (اليوم)؟|ظرف مكان|فاعل|مفعول به|ظرف زمان|3
+ما نوع كلمة (بين) في: يوضع الجلفانومتر بين قطبي مغناطيس؟|ظرف مكان|حال|ظرف زمان|مضاف إليه|0
+أي الجمل الآتية اشتملت على ظرف مكان؟|يُصنع الجلفانومتر من خيط رفيع فوقه طبقة من الفضة|شاع استعمال عربة الخيل قبل أربعة قرون|لا يُستغنى الآن عن رسّام القلب|اختُرعت السيارات بعد استخدام عربة الخيل|0
+عند دخول (ليس) على الجملة الاسمية فإنها:|ترفع المبتدأ وتنصب الخبر|تنصب المبتدأ وترفع الخبر|تجر المبتدأ وترفع الخبر|تبقي المبتدأ والخبر مرفوعين|0
+الجملة الصحيحة عند نفي (المعلومات وفيرة) باستخدام (ليس):|ليس المعلوماتُ وفيرةً|ليس المعلوماتِ وفيرةٍ|ليست المعلوماتُ وفيرةً|ليست المعلوماتِ وفيرةٌ|2
+ما نوع (ما) في: «ما تقنيةٌ تفوقُ العقلَ البشريَّ»؟|تعجبية|نافية|استفهامية|موصولة|1
+«لا» النافية للجنس تدخل على الجملة الاسمية، فما عملها فيها؟|ترفع المبتدأ وتنصب الخبر|لا تعمل شيئاً|تجزم الفعل المضارع|تنصب المبتدأ ويسمى اسمها، وترفع الخبر ويسمى خبرها|3
+(اكتشف المصريون القدماء طريقة صنع العجلة)، الكلمة التي تعرب فاعلاً:|اكتشف|المصريون|القدماء|طريقة|1
+ما علامة رفع الفاعل في: (يغرس المواطنون الأشجار)؟|الضمة الظاهرة|الألف|الواو|ثبوت النون|2
+نوع الفاعل في: (العلماء يكتشفون الخلل):|اسم ظاهر|ضمير مستتر|ضمير متصل (واو الجماعة)|مصدر مؤول|2
+في (نستذكر الدرس)، حكم استتار الضمير (الفاعل):|جائز لأن الاسم الظاهر يحل محله|واجب لأنه لا يحل محله الاسم الظاهر|ممتنع|جائز في حالات وواجب في حالات|1
+الرسم الصحيح لكلمة (سماء) عند تنوين النصب:|سماءًا|سماءً|سماءن|سمائًا|1
+الكلمة التي كُتبت بتنوين النصب بشكل صحيح:|جزأً|جزءًا|جزءن|جزءا|1
+سبب عدم زيادة ألف تنوين النصب في (هدًى) أن الكلمة مختومة:|بتاء مربوطة|بهمزة قبلها ألف|بألف مقصورة|بهمزة على الألف|2
+عند تنوين (ملجأ) تنوين نصب تكتب:|ملجأً|ملجأًا|ملجأن|ملجئًا|0
+لماذا لم تُكتب ألف تنوين النصب في (عمامةً)؟|لأنها منتهية بهمزة قبلها ألف|لأنها منتهية بألف مقصورة|لأنها منتهية بتاء مربوطة|لأنها منتهية بهمزة فوق الألف|2
+أي الكلمات رُسمت صحيحاً بعد تنوينها تنوين نصب؟|دهاءًا|قرًى|مالً|حكمةًا|1
+في خط الرقعة يكون رأس حرف الفاء غالباً:|مفرغاً تماماً|مفتوحاً من الأعلى|مطموساً|بلا عنق|2
+أي الجمل تحتوي على اسم من الأسماء الخمسة منصوب؟|جاء أبوك مسرعاً|رأيت أباك في المسجد|سلمت على حميك|أخوك رجل كريم|1
+(كان الغني ذا مالٍ وفير)، الموقع الإعرابي لكلمة (ذا):|اسم كان مرفوع|خبر كان منصوب|فاعل مرفوع|مفعول به منصوب|1
+ما العلامة الإعرابية لرفع الأسماء الخمسة؟|الضمة|الألف|الواو|الياء|2
+في أي الجمل جاء الاسم من الأسماء الخمسة مرفوعاً؟|مررت بطالبٍ ذي خلق|يا بنيّ، صن فاك عن النميمة|عاد حموك مبهوراً من جمال مدينة العلا|إن أخاك مَن واساك|2
+في (لم يخشَ)، ما علامة جزم الفعل المضارع؟|السكون|حذف النون|حذف حرف العلة|الضمة المقدرة|2
+علامة جزم المضارع في: «لم يذهبوا»:|السكون|حذف حرف العلة|حذف النون|الفتحة الظاهرة|2
+عند بناء الماضي للمجهول (مثل: كَتَبَ) فالتغيير الصحيح:|ضم أوله وفتح ما قبل آخره (كُتَبَ)|فتح أوله وكسر ما قبل آخره (كَتِبَ)|ضم أوله وكسر ما قبل آخره (كُتِبَ)|تسكين أوله وضم آخره (كْتَبُ)|2
+(خُلِقَ الإنسانُ ضعيفاً)، سبب حذف الفاعل:|الجهل به|العلم به (لأنه معروف)|الخوف منه|الرغبة في إخفائه|1
+المضارع المبني للمجهول من (يحترم):|يَحْتَرَمُ|يُحْتَرِمُ|يُحْتَرَمُ|يَحْتَرِمُ|2
+بناء (رَفَعَ الظريفُ الكوبَ) للمجهول:|رَفَعَ الكوبُ|رُفِعَ الكوبَ|رُفِعَ الكوبُ|رِفْعَ الكوبِ|2
+(دُهِشَ الحاضرون من تصرف جحا)، نائب الفاعل (الحاضرون) مرفوع وعلامته:|الضمة لأنه جمع تكسير|الألف لأنه مثنى|الكسرة لأنه جمع مؤنث سالم|الواو لأنه جمع مذكر سالم|3
+سبب كتابة الهمزة المتطرفة في (تكافُؤ) على الواو:|لأن ما قبلها مفتوح|لأن ما قبلها مضموم|لأن ما قبلها مكسور|لأن ما قبلها ساكن|1
+الكلمة الصحيحة في كتابة الهمزة المتطرفة لأن ما قبلها مكسور:|شاطئ|شاطؤ|شاطأ|شاطيء|0
+سميت الهمزة المتطرفة بهذا الاسم لأنها تقع في:|أول الكلمة|وسط الكلمة|آخر الكلمة|بداية الجملة|2
+ميزان ⚖️ يوازن بين (الفتحة) و(أ). أي الكلمات تكتب همزتها المتطرفة على هذه الصورة؟|نساء|مرفأ|جرؤ|تكافئ|1
+تُرسم نقاط الشين في خط الرقعة عادة على هيئة:|ثلاث نقاط منفصلة|ثلاث نقاط متصلة (تشبه الرقم ٨)|نقطتين فقط|خط مستقيم أفقي|1
+يتميز حرف (س) في الرقعة بإمكان كتابته بطريقتين هما:|بأسنان فقط دائماً|بدون نقطة وبنقطة|بأسنان أو بدون أسنان (ممدودة)|مفتوحة ومغلقة|2
+تستقر كؤوس (س، ش، ص، ض) في خط الرقعة غالباً:|فوق السطر (تستقر عليه)|تنزل كثيراً تحت السطر مثل النسخ|تكتب بشكل عمودي|تحذف تماماً عند الإفراد|0
+الفعل الذي خلت حروفه الأصلية من أحرف العلة:|الفعل المعتل|الفعل الصحيح|الفعل الناقص|الفعل المثال|1
+أي الأفعال يصنف على أنه صحيح مهموز؟|أخذ|قال|وقف|شدّ|0
+المعتل الذي يقع حرف العلة في آخره (مثل: رعى) يسمى:|مثال|أجوف|ناقص|سالم|2
+أي الأفعال فعل صحيح مضعّف رباعي؟|بلغ|زلزل|سأل|أخذ|1
+الشرط اللازم لعمل ألفاظ التوكيد المعنوي (نفس، عين، كل، جميع):|أن تأتي في بداية الجملة|أن لا يتصل بها ضمير|أن يتصل بها ضمير يعود على المؤكَّد|أن تكون نكرة دائماً|2
+أي الجمل اشتملت على توكيد لفظي؟|جاء عليٌّ نفسه|قسّم البخاري كتابه كله أقساماً|للرازي مؤلفات في علم الجبر عظيمةٌ عظيمةٌ|عائشة وأسماء كلتاهما ابنتا أبي بكر الصديق|2
+للتوكيد المعنوي ألفاظ محددة، فأي الكلمات منها؟|أين|كيف|لعل|كِلا|3
+الاسم المنصوب الذي يدل على من وقع عليه فعل الفاعل:|الفاعل|المفعول به|المبتدأ|الخبر|1
+(أظهرت سيرة عمر لمحاتٍ من حنكته)، (لمحاتٍ) مفعول به منصوب وعلامته:|الفتحة الظاهرة|الكسرة نيابة عن الفتحة|الياء|الألف|1
+الفعل الذي لا يكتفي بفاعله ويحتاج إلى مفعول به:|الفعل اللازم|الفعل المتعدي|المبني للمجهول|الفعل الناسخ|1
+(أدهشت الأميرةُ نورةُ الباحثين)، علامة نصب المفعول به (الباحثين):|الفتحة|الكسرة|الياء|الألف|2`);
+head('السؤال الثاني: أكمل الفراغات (٦ درجات)');
+wr([['١. تُرسم الهمزة المتوسطة مفردة على ……… إذا كانت مفتوحة وسبقها ألف مد.','السطر'],['٢. (مروءة) رسمت همزتها على السطر لأنها مفتوحة وسبقها حرف مد هو ………','الواو/و'],['٣. الحالة الإعرابية لظرفي الزمان والمكان هي ………','النصب/منصوب'],['٤. يتضمن كل من ظرف الزمان وظرف المكان معنى ………','في'],['٥. في (نحن فهِمْنا) الفاعل ضمير متصل وهو ………','نا/نا الفاعلين'],['٦. في (أحمد نجح) الفاعل ضمير ……… تقديره هو.','مستتر']]);
+
+const norm=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/[\u064B-\u0652.()]/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim();
+let tab='en';
+const clear=q=>{q.classList.remove('ok','no');q.querySelector('.m').textContent='';$('#score').textContent=''};
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.t){tab=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#en').hidden=tab!=='en';$('#ar').hidden=tab!=='ar';$('#score').textContent='';scrollTo(0,0)}
+else if(b.dataset.i){const q=b.closest('.q');q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));clear(q)}
+else if(b.id==='check'){let right=0,empty=0;const all=document.querySelectorAll('#'+tab+' .q');
+all.forEach(q=>{let ok,given;
+if(q.dataset.w){given=q.querySelector('input').value.trim();ok=q.dataset.w.split('/').some(a=>norm(a)===norm(given))}
+else{const s=q.querySelector('[aria-pressed=true]');given=s;ok=s&&s.dataset.i===q.dataset.a}
+q.classList.remove('ok','no');const m=q.querySelector('.m');m.textContent='';
+if(!given){empty++;return}
+q.classList.add(ok?'ok':'no');m.textContent=ok?'✔':'✘';if(ok)right++});
+$('#score').textContent=`${$('#name').value} الدرجة: ${right} من ${all.length}`+(empty?` — بقي ${empty} بدون إجابة`:'')}
+else if(b.id==='reset'){document.querySelectorAll('#'+tab+' .q').forEach(q=>{clear(q);q.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));const i=q.querySelector('input');if(i)i.value=''})}
+});
+document.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)clear(q)});
+</script></body></html>
