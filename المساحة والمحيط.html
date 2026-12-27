@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>المساحة والمحيط</title>
+<meta name="claude:search" content="صفحة تفاعلية بالعربية لدرس المساحة والمحيط. يلوّن الطالب مربعات على شبكة ثم يكتب مساحة الشكل ومحيطه ويتحقق من إجابته. يمكن تعديل الأسئلة والأشكال.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef6f5;--card:#fff;--ink:#153b47;--line:#b9d5d6;--fill:#ffb938;--edge:#d6336c;--main:#0b7a75;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2229;--card:#173039;--ink:#e8f4f3;--line:#3b5f67;--main:#2bb3a9;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f2229;--card:#173039;--ink:#e8f4f3;--line:#3b5f67;--main:#2bb3a9;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px Tajawal,sans-serif}
+main{max-width:640px;margin:auto;padding:14px}
+header{text-align:center;font-size:14px;line-height:1.6}
+h1{color:var(--main);margin:8px 0;font-size:28px}
+section{background:var(--card);border-radius:14px;padding:14px;margin:12px 0;border-top:6px solid var(--main)}
+nav,.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+button{cursor:pointer}
+button[aria-pressed=true],.go{background:var(--main);border-color:var(--main);color:#fff}
+:focus-visible{outline:3px solid var(--edge)}
+input{width:90px;text-align:center}
+#q{font-weight:800;font-size:19px;text-align:center}
+#q[contenteditable=true]{border:2px dashed var(--edge);border-radius:8px;padding:4px}
+svg{display:block;width:100%;touch-action:none;direction:ltr}
+rect{fill:var(--card);stroke:var(--line);cursor:pointer}
+rect.on{fill:var(--fill);stroke:#a86a00}
+path{stroke:var(--edge);stroke-width:4;stroke-linecap:round;fill:none;pointer-events:none}
+#msg{text-align:center;font-weight:800;min-height:1.6em}
+</style>
+</head>
+<body>
+<main>
+<header><img src="data:image/png;base64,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" alt="شعار وزارة التعليم" style="display:block;margin:0 auto 6px;width:150px;max-width:100%;background:#fff;border-radius:8px;padding:4px">المملكة العربية السعودية<br>وزارة التعليم<br>إدارة التعليم بمنطقة عسير<br>مدرسة أبي بن كعب الابتدائية</header>
+<h1 style="text-align:center">المساحة والمحيط</h1>
+<nav id="tabs"></nav>
+<section>
+<div id="q"></div>
+<div class="row">
+<button data-m="tap" aria-pressed="true">تلوين مربعات</button>
+<button data-m="box" aria-pressed="false">رسم مستطيل بالسحب</button>
+<button id="rand">شكل عشوائي</button>
+<button id="clear">مسح الشكل</button>
+<button id="per" aria-pressed="false">إظهار المحيط</button>
+</div>
+<svg id="g" viewBox="-3 -3 406 326" aria-label="شبكة المربعات"></svg>
+<div style="text-align:center;font-size:14px">كل مربع = وحدة مربعة، وكل ضلع = وحدة طول</div>
+<div class="row">
+<label>المساحة <input id="a" inputmode="numeric"></label>
+<label>المحيط <input id="p" inputmode="numeric"></label>
+<button class="go" id="check">تحقّق</button>
+</div>
+<div id="msg" role="status"></div>
+</section>
+<div class="row">
+<button id="edit" aria-pressed="false">تعديل السؤال</button>
+<button id="add">إضافة سؤال</button>
+<button id="del">حذف السؤال</button>
+</div>
+</main>
+<script>
+const W=10,H=8,S=40,$=s=>document.querySelector(s),g=$('#g');
+const box=(x,y,w,h)=>{const r=[];for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)r.push(j*W+i);return r};
+let data=[
+{t:'ما مساحة الشكل المظلل؟ وما محيطه؟',c:box(3,2,4,3)},
+{t:'احسب مساحة الشكل المظلل ومحيطه.',c:[...box(2,1,2,5),...box(4,4,4,2)]},
+{t:'غيّر الشكل لتصبح مساحته ١٢ وحدة مربعة، ثم اكتب محيطه.',c:[],n:12}];
+try{data=JSON.parse(localStorage.getItem('ap'))||data}catch(e){}
+let k=0,mode='tap',per=false,start=null,paint=true,base;
+const save=()=>{try{localStorage.setItem('ap',JSON.stringify(data))}catch(e){}};
+for(let i=0;i<W*H;i++)g.insertAdjacentHTML('beforeend',`<rect data-i="${i}" x="${i%W*S}" y="${(i/W|0)*S}" width="${S}" height="${S}"/>`);
+g.insertAdjacentHTML('beforeend','<path/>');
+function edges(set){let n=0,d='';set.forEach(i=>{const x=i%W,y=i/W|0,X=x*S,Y=y*S;
+[[y>0&&set.has(i-W),`M${X} ${Y}h${S}`],[y<H-1&&set.has(i+W),`M${X} ${Y+S}h${S}`],[x>0&&set.has(i-1),`M${X} ${Y}v${S}`],[x<W-1&&set.has(i+1),`M${X+S} ${Y}v${S}`]].forEach(([in_,s])=>{if(!in_){n++;d+=s}})});return{n,d}}
+function draw(){const s=new Set(data[k].c);
+g.querySelectorAll('rect').forEach(r=>r.classList.toggle('on',s.has(+r.dataset.i)));
+$('path').setAttribute('d',per?edges(s).d:'')}
+function show(){$('#q').textContent=data[k].t;$('#a').value=$('#p').value=$('#msg').textContent='';
+$('#tabs').innerHTML=data.map((_,i)=>`<button aria-pressed="${i==k}" data-k="${i}">سؤال ${(i+1).toLocaleString('ar-SA')}</button>`).join('');draw()}
+function apply(i){const s=new Set(base);
+if(mode=='box'){const ax=start%W,ay=start/W|0,bx=i%W,by=i/W|0;box(Math.min(ax,bx),Math.min(ay,by),Math.abs(ax-bx)+1,Math.abs(ay-by)+1).forEach(c=>paint?s.add(c):s.delete(c))}
+else{paint?s.add(i):s.delete(i);base=s}
+data[k].c=[...s];$('#msg').textContent='';draw();save()}
+const cell=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.dataset.i!==undefined?+el.dataset.i:null};
+g.onpointerdown=e=>{const i=cell(e);if(i===null)return;start=i;base=new Set(data[k].c);paint=!base.has(i);g.setPointerCapture(e.pointerId);apply(i)};
+g.onpointermove=e=>{const i=cell(e);if(start!==null&&i!==null)apply(i)};
+g.onpointerup=g.onpointercancel=()=>start=null;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+$('#tabs').onclick=e=>{if(e.target.dataset.k){k=+e.target.dataset.k;show()}};
+$('#clear').onclick=()=>{data[k].c=[];save();show()};
+$('#rand').onclick=()=>{const w=2+Math.random()*4|0,h=2+Math.random()*3|0;data[k].c=[...new Set([...box(2,2,w,h),...box(2,2,1+(Math.random()*2|0),h+2)])];save();show()};
+$('#per').onclick=e=>{per=!per;e.target.setAttribute('aria-pressed',per);draw()};
+const num=v=>v.trim()===''?NaN:Number(v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+$('#check').onclick=()=>{const q=data[k],s=new Set(q.c),a=num($('#a').value),p=num($('#p').value),m=$('#msg');
+if(!s.size)m.textContent='لوّن شكلًا أولًا.';
+else if(q.n&&s.size!==q.n)m.textContent='مساحة الشكل لا تطابق المطلوب، عدّل المربعات.';
+else m.textContent=`المساحة: ${a===s.size?'✅ صحيحة':'❌ عُدّ المربعات الملونة'} ، المحيط: ${p===edges(s).n?'✅ صحيح':'❌ عُدّ الأضلاع الخارجية'}`};
+$('#edit').onclick=e=>{const q=$('#q'),on=q.contentEditable!=='true';q.contentEditable=on;e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'حفظ السؤال':'تعديل السؤال';
+if(on)q.focus();else{data[k].t=q.textContent;const n=num($('#need').value);if(n>0)data[k].n=n;else delete data[k].n;save()}$('#needbox').hidden=!on;if(on)$('#need').value=data[k].n||''};
+$('#edit').parentNode.insertAdjacentHTML('beforeend','<label id="needbox" hidden>المساحة المطلوبة (اختياري) <input id="need" inputmode="numeric"></label>');
+const stopEdit=()=>{if($('#q').contentEditable==='true')$('#edit').click()};
+$('#tabs').addEventListener('click',stopEdit,true);
+$('#add').onclick=()=>{stopEdit();data.push({t:'ما مساحة الشكل المظلل؟ وما محيطه؟',c:[]});k=data.length-1;save();show()};
+$('#del').onclick=()=>{if(data.length<2)return;stopEdit();data.splice(k,1);k=0;save();show()};
+show();
+</script>
+</body>
+</html>
