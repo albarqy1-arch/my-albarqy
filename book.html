@@ -1,0 +1,296 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>كتابي التفاعلي</title><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&amp;family=Cairo:wght@400;700&amp;family=Amiri:wght@400;700&amp;family=Noto+Naskh+Arabic:wght@400;700&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap" rel="stylesheet"><style id="css">
+:root{color-scheme:light;--bg:#e9e2d5;--ui:#fff;--ink:#222;--acc:#0f766e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1d1b19;--ui:#2c2a27;--ink:#eee;--acc:#2dd4bf}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1d1b19;--ui:#2c2a27;--ink:#eee;--acc:#2dd4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px}
+button,input{font:inherit;border:1px solid #8886;border-radius:8px;padding:6px 12px;background:var(--ui);color:var(--ink)}
+button{cursor:pointer}button:disabled{opacity:.35}
+button.on{background:var(--acc);color:var(--bg)}
+#book{position:relative;margin:4px auto;direction:ltr;perspective:2400px;touch-action:pan-y}
+.page{position:absolute;top:0;height:100%;background:#fffdf8;color:#222;overflow:hidden;container-type:inline-size;direction:rtl;box-shadow:0 4px 18px #0004}
+.num{position:absolute;bottom:2%;width:100%;font-size:2.6cqw;color:#888}
+.item{position:absolute}
+.edit .item{outline:1px dashed #0f766e88}
+.txt{width:100%;height:100%;overflow:visible;white-space:pre-wrap;outline:0;line-height:1.6;text-align:center}
+.item img{mix-blend-mode:multiply;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.lnk{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:2cqw;background:#0f766e;color:#fff;font-size:3.4cqw;text-decoration:none;overflow:hidden;outline:0}
+.h{display:none;position:absolute;width:24px;height:24px;border-radius:50%;background:#0f766e;color:#fff;font-size:13px;line-height:24px;cursor:pointer;touch-action:none;user-select:none;z-index:2}
+.edit .h{display:block}
+.mv{top:-12px;right:-12px}.rm{top:-12px;left:-12px;background:#b91c1c}.sz{bottom:-12px;left:-12px}.ed{bottom:-12px;right:-12px}
+.leaf{position:absolute;top:0;height:100%;transform-style:preserve-3d;transition:transform .8s ease-in-out,opacity .8s;z-index:5;pointer-events:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face .page{left:0;width:100%}
+.back{transform:rotateY(180deg)}
+#linkbox{display:none}
+</style></head><body><div class="bar" id="tools">
+ <button id="mode"></button>
+ <span id="edits">
+  <button id="side" class="on"></button>
+  <button id="dl">⬇️ تنزيل الكتاب</button>
+  <button id="addT">✏️ نص</button>
+  <button id="addI">🖼️ صورة</button>
+  <button id="addL">🔗 رابط</button>
+  <button id="addP">➕ صفحة</button>
+  <button id="delP">🗑️ حذف صفحة</button>
+ </span>
+ <input type="file" id="file" accept="image/*" hidden="">
+</div>
+<div class="bar" id="fmt">
+ <button id="big">A+ تكبير</button>
+ <button id="small">A− تصغير</button>
+ <button id="bold"><b>عريض</b></button>
+ <select id="font" aria-label="نوع الخط" style="font:inherit;padding:6px;border-radius:8px;background:var(--ui);color:var(--ink)">
+  <option value="Tajawal">تجوال</option><option value="Cairo">القاهرة</option><option value="Amiri">أميري</option><option value="Noto Naskh Arabic">نسخ</option><option value="Aref Ruqaa">رقعة</option>
+ </select>
+</div>
+<div class="bar" id="linkbox"><input id="name" placeholder="اسم الرابط" size="16"><input id="url" dir="ltr" placeholder="https://" size="28"><button id="ok">حفظ الرابط</button></div>
+<div id="book"></div>
+<div class="bar">
+ <button id="next">◀ التالي</button>
+ <span id="info"></span>
+ <button id="prev">السابق ▶</button>
+</div>
+<div id="msg" style="font-size:.85rem;padding:0 8px 8px"></div><script>window.SAVED=[{"items":[{"t":"img","x":9.992136375779452,"y":3.902947626641195,"w":25.96792935016773,"h":16.338275697327475,"v":"data:image/png;base64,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"},{"t":"text","x":38.021596939432605,"y":2.80589525328239,"w":58,"h":21,"s":3.6,"b":true,"v":"المملكة العربية السعودية\nوزارة التعليم\nإدارة التعليم بمنطقة عسير\nمدرسة أبي بن كعب الابتدائية"},{"t":"text","x":52,"y":85,"w":44,"h":9,"s":3.4,"b":true,"v":"معلم المادة\nجابر محمد البارقي"},{"t":"text","x":4,"y":85,"w":44,"h":9,"s":3.4,"b":true,"v":"مدير المدرسة\nمحمد إبراهيم البارقي"},{"t":"img","x":4,"y":25,"w":92,"h":1,"v":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%201%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22100%22%20height%3D%221%22%2F%3E%3C%2Fsvg%3E"},{"t":"text","x":5,"y":28,"w":90,"h":16,"s":7,"b":true,"col":"#14507a","v":"ملف الإنجاز\nلمادة الرياضيات"},{"t":"img","x":7,"y":47,"w":86,"h":36,"v":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20242%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%3E%0A%3Ccircle%20cx%3D%22200%22%20cy%3D%22125%22%20r%3D%22105%22%20fill%3D%22%23d6ecf5%22%2F%3E%0A%3Cg%20transform%3D%22rotate(-10%2070%2070)%22%3E%3Crect%20x%3D%2225%22%20y%3D%2215%22%20width%3D%2285%22%20height%3D%22110%22%20rx%3D%226%22%20fill%3D%22%23fff%22%20stroke%3D%22%23456%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M38%2040h58M38%2058h58M38%2076h58M38%2094h40%22%20stroke%3D%22%239bb%22%20stroke-width%3D%224%22%2F%3E%3C%2Fg%3E%0A%3Cg%20transform%3D%22rotate(12%20330%2070)%22%3E%3Crect%20x%3D%22300%22%20y%3D%2215%22%20width%3D%2270%22%20height%3D%22100%22%20rx%3D%228%22%20fill%3D%22%23345%22%2F%3E%3Crect%20x%3D%22309%22%20y%3D%2225%22%20width%3D%2252%22%20height%3D%2222%22%20fill%3D%22%23bfe3c8%22%2F%3E%3Cpath%20d%3D%22M314%2062h8M331%2062h8M348%2062h8M314%2080h8M331%2080h8M348%2080h8M314%2098h8M331%2098h8M348%2098h8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22%2F%3E%3C%2Fg%3E%0A%3Cpath%20d%3D%22M70%20222V132L160%20222Z%20M88%20177v27h27Z%22%20fill%3D%22%233b9ad9%22%20fill-rule%3D%22evenodd%22%2F%3E%0A%3Cpath%20d%3D%22M200%2045L170%20135M200%2045L232%20135%22%20stroke%3D%22%23567%22%20stroke-width%3D%227%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2242%22%20r%3D%2211%22%20fill%3D%22%23e8a33d%22%2F%3E%0A%3Cpath%20d%3D%22M110%20190Q160%20165%20200%20195Q240%20165%20290%20190V232Q240%20210%20200%20236Q160%20210%20110%20232Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23246%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M200%20195V236%22%20stroke%3D%22%23246%22%20stroke-width%3D%223%22%2F%3E%0A%3Cg%20transform%3D%22rotate(35%20320%20175)%22%3E%3Crect%20x%3D%22311%22%20y%3D%22120%22%20width%3D%2218%22%20height%3D%2285%22%20fill%3D%22%23f4c430%22%2F%3E%3Cpath%20d%3D%22M311%20205h18l-9%2022Z%22%20fill%3D%22%23e9c9a0%22%2F%3E%3Crect%20x%3D%22311%22%20y%3D%22108%22%20width%3D%2218%22%20height%3D%2214%22%20fill%3D%22%23e56b6f%22%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D%22%23e5484d%22%20font-size%3D%2234%22%3E%3Ctext%20x%3D%22135%22%20y%3D%22110%22%3E%2B%3C%2Ftext%3E%3Ctext%20x%3D%22245%22%20y%3D%22100%22%3E%C3%B7%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22160%22%3E%C3%97%3C%2Ftext%3E%3Ctext%20x%3D%22130%22%20y%3D%22160%22%3E%3D%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E"}],"hd":1,"ft":1,"cv":1},{"items":[{"t":"link","x":26.883848718212793,"y":20.78436628552039,"w":50,"h":8,"v":"صفحة تفاعلية ثاني بالمهارات","u":"https://albarqy1-arch.github.io/my-albarqy/%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%20%D8%AA%D9%81%D8%A7%D8%B9%D9%84%D9%8A%D8%A9.html"},{"t":"link","x":26.727897514857183,"y":35.93347173462693,"w":50,"h":8,"v":"تدريبات ثالث","u":"https://albarqy1-arch.github.io/my-albarqy/%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D8%A7%D8%AA.html"},{"t":"link","x":27.28308023979694,"y":51.84136172526226,"w":50,"h":8,"v":"معمل جدول الضرب","u":"https://albarqy1-arch.github.io/my-albarqy/%D9%85%D8%B9%D9%85%D9%84%20%D8%AC%D8%AF%D9%88%D9%84%20%D8%A7%D9%84%D8%B6%D8%B1%D8%A8.html"},{"t":"link","x":27.63863608205022,"y":68.31391971246258,"w":50,"h":8,"v":"تدريبات ثاني","u":"https://01a11cc2-b78f-72a3-b92f-0b09305df799.arena.site/"}]},{"items":[{"t":"link","x":25.08732911487293,"y":18.243336704485554,"w":50,"h":8,"v":"تدريبات ثالث","u":"https://01a11ce2-ec25-7034-9132-c3edfaf7811a.arena.site/"},{"t":"link","x":25.486560636457078,"y":38.99505370325712,"w":50,"h":8,"v":"القيمة المنزلية ضمن الألوف","u":"https://01a0d48c-0a72-79c9-b65e-7e56ca7bbb39.arena.site/"},{"t":"link","x":27.682289517592277,"y":63.13481604253158,"w":50,"h":8,"v":"مقارنة الأعداد ضمن عشرات الألوف","u":"https://01a0f0b4-fcd7-7177-8a7b-7f5829480a96.arena.site/"}]},{"items":[{"t":"link","x":26.840184160776325,"y":18.48156099292153,"w":50,"h":8,"v":"عجلة الظرف","u":"https://01a13b57-5336-7a72-9a69-83c59361b17c.arena.site/"},{"t":"link","x":28.02743906885186,"y":36.520839291721856,"w":50,"h":8,"v":"المساحة والمحيط","u":"https://albarqy1-arch.github.io/my-albarqy/%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D9%8A%D8%B7.html"}]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]},{"items":[]}]</script><script id="app">
+const SHELL=[...document.querySelectorAll('body>.bar,#book,#msg')].map(e=>e.outerHTML).join('\n');
+const $=id=>document.getElementById(id);
+const blank=()=>({items:[]});
+var side=0;
+let pages=Array.from({length:20},blank),cur=0,edit=false,busy=false,linkItem,db,timer,canSave=true,armed=false;
+pages[0].items=[
+ {t:'text',x:5,y:5,w:90,h:24,s:4,v:'المملكة العربية السعودية\nوزارة التعليم\nإدارة التعليم بمنطقة عسير\nمدرسة نقاط'},
+ {t:'text',x:10,y:42,w:80,h:12,s:9,v:'كتابي التفاعلي'}];
+
+const LOGO='data:image/png;base64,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';
+function header(){
+ const p=pages[0];if(p.hd)return;
+ p.items=p.items.filter(i=>!(i.t==='text'&&i.v.startsWith('المملكة العربية السعودية')));
+ p.items.push({t:'img',x:64,y:4,w:32,h:17,v:LOGO},
+  {t:'text',x:4,y:3,w:58,h:21,s:3.6,b:true,v:'المملكة العربية السعودية\nوزارة التعليم\nإدارة التعليم بمنطقة عسير\nمدرسة أبي بن كعب الابتدائية'});
+ p.hd=1;
+}
+header();
+function footer(){
+ const p=pages[0];if(p.ft)return;
+ p.items.push({t:'text',x:52,y:85,w:44,h:9,s:3.4,b:true,v:'معلم المادة\nجابر محمد البارقي'},
+  {t:'text',x:4,y:85,w:44,h:9,s:3.4,b:true,v:'مدير المدرسة\nمحمد إبراهيم البارقي'});
+ p.ft=1;
+}
+footer();
+function cover(){
+ const p=pages[0];if(p.cv)return;
+ const svg=s=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" '+s+'</svg>');
+ const art=`viewBox="0 0 400 242" font-family="sans-serif" font-weight="bold">
+<circle cx="200" cy="125" r="105" fill="#d6ecf5"/>
+<g transform="rotate(-10 70 70)"><rect x="25" y="15" width="85" height="110" rx="6" fill="#fff" stroke="#456" stroke-width="3"/><path d="M38 40h58M38 58h58M38 76h58M38 94h40" stroke="#9bb" stroke-width="4"/></g>
+<g transform="rotate(12 330 70)"><rect x="300" y="15" width="70" height="100" rx="8" fill="#345"/><rect x="309" y="25" width="52" height="22" fill="#bfe3c8"/><path d="M314 62h8M331 62h8M348 62h8M314 80h8M331 80h8M348 80h8M314 98h8M331 98h8M348 98h8" stroke="#fff" stroke-width="9"/></g>
+<path d="M70 222V132L160 222Z M88 177v27h27Z" fill="#3b9ad9" fill-rule="evenodd"/>
+<path d="M200 45L170 135M200 45L232 135" stroke="#567" stroke-width="7" fill="none"/><circle cx="200" cy="42" r="11" fill="#e8a33d"/>
+<path d="M110 190Q160 165 200 195Q240 165 290 190V232Q240 210 200 236Q160 210 110 232Z" fill="#fff" stroke="#246" stroke-width="5"/><path d="M200 195V236" stroke="#246" stroke-width="3"/>
+<g transform="rotate(35 320 175)"><rect x="311" y="120" width="18" height="85" fill="#f4c430"/><path d="M311 205h18l-9 22Z" fill="#e9c9a0"/><rect x="311" y="108" width="18" height="14" fill="#e56b6f"/></g>
+<g fill="#e5484d" font-size="34"><text x="135" y="110">+</text><text x="245" y="100">÷</text><text x="250" y="160">×</text><text x="130" y="160">=</text></g>`;
+ p.items=p.items.filter(i=>i.v!=='كتابي التفاعلي');
+ p.items.push({t:'img',x:4,y:25,w:92,h:1,v:svg('viewBox="0 0 100 1" preserveAspectRatio="none"><rect width="100" height="1"/>')},
+  {t:'text',x:5,y:28,w:90,h:16,s:7,b:true,col:'#14507a',v:'ملف الإنجاز\nلمادة الرياضيات'},
+  {t:'img',x:7,y:47,w:86,h:36,v:svg(art)});
+ p.cv=1;
+}
+cover();
+if(window.SAVED){pages=window.SAVED;$('dl').hidden=true}
+// downloaded copy: the same page with the current pages written inside it
+$('dl').onclick=async()=>{
+ const data=JSON.stringify(pages).replace(/</g,'\\u003c'),end='<\/script>';
+ const file='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>كتابي التفاعلي</title>'
+  +document.querySelector('link[href*="fonts.googleapis"]').outerHTML+$('css').outerHTML+'</head><body>'+SHELL
+  +'<script>window.SAVED='+data+end+'<script id="app">'+$('app').textContent+end+'</body></html>';
+ try{
+  const d=await window.claude?.use('downloads');
+  if(!d){$('msg').textContent='التنزيل غير متاح هنا';return}
+  await d.save({filename:'index.html',data:file});
+ }catch(e){$('msg').textContent='لم يتم التنزيل، حاول مرة أخرى'}
+};
+const spread=()=>innerWidth>=800;
+const first=()=>spread()?cur-cur%2:cur;
+
+function save(){
+ clearTimeout(timer);
+ timer=setTimeout(()=>{
+  if(!db||!canSave)return;
+  try{const tx=db.transaction('b','readwrite');tx.objectStore('b').put(pages,'p');
+   tx.onerror=tx.onabort=()=>$('msg').textContent='تعذّر الحفظ في هذا المتصفح';}
+  catch(e){$('msg').textContent='تعذّر الحفظ في هذا المتصفح';}
+ },400);
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+let sel;
+function paint(c,it){
+ if(it.s)c.style.fontSize=it.s+'cqw';
+ if(it.f)c.style.fontFamily=`"${it.f}",Tahoma,sans-serif`;
+ c.style.fontWeight=it.b?'700':'400';
+ if(it.col)c.style.color=it.col;
+}
+function format(change){
+ if(!sel||!sel.c.isConnected){$('msg').textContent='انقر أولًا داخل النص الذي تريد تنسيقه';return}
+ $('msg').textContent='';change(sel.it);paint(sel.c,sel.it);$('bold').classList.toggle('on',!!sel.it.b);save();
+}
+['big','small','bold'].forEach(id=>$(id).onpointerdown=e=>e.preventDefault());
+const resize=k=>format(it=>it.s=Math.max(2,Math.min(20,(it.s||3.4)*k)));
+$('big').onclick=()=>resize(1.15);
+$('small').onclick=()=>resize(1/1.15);
+$('bold').onclick=()=>format(it=>it.b=!it.b);
+$('font').onchange=e=>format(it=>it.f=e.target.value);
+
+function makeItem(it,pg){
+ const d=el('div','item');
+ const place=()=>Object.assign(d.style,{left:it.x+'%',top:it.y+'%',width:it.w+'%',height:it.h+'%'});
+ place();
+ let c;
+ if(it.t==='img'){c=el('img');c.src=it.v;c.alt='صورة'}
+ else{
+  c=it.t==='link'?el('a','lnk',it.v):el('div','txt',it.v);
+  if(it.t==='text')c.style.fontSize=it.s+'cqw';
+  else if(it.u){c.href=it.u;c.target='_blank';c.rel='noopener'}
+  if(edit&&it.t==='text'){c.contentEditable=true;c.oninput=()=>{it.v=c.innerText;save()}}
+ }
+ if(it.t!=='img'){
+  paint(c,it);
+  c.onfocus=()=>{sel={it,c};$('msg').textContent='';$('bold').classList.toggle('on',!!it.b);$('font').value=it.f||'Tajawal'};
+ }
+ d.append(c);
+ const handle=(cls,ch,title)=>{const h=el('span','h '+cls,ch);h.title=title;d.append(h);return h};
+ const drag=(h,fn)=>h.onpointerdown=e=>{
+  e.preventDefault();h.setPointerCapture(e.pointerId);
+  const r=d.parentNode.getBoundingClientRect(),s={...it},X=e.clientX,Y=e.clientY;
+  h.onpointermove=m=>{fn(s,(m.clientX-X)/r.width*100,(m.clientY-Y)/r.height*100);place()};
+  h.onpointerup=h.onpointercancel=()=>{h.onpointermove=null;save()};
+ };
+ drag(handle('mv','✥','تحريك'),(s,dx,dy)=>{it.x=Math.max(0,Math.min(100-it.w,s.x+dx));it.y=Math.max(0,Math.min(100-it.h,s.y+dy))});
+ // handle sits bottom-left, so dragging left widens and keeps the right edge fixed
+ drag(handle('sz','⤡','تكبير وتصغير'),(s,dx,dy)=>{const w=Math.max(10,Math.min(s.x+s.w,s.w-dx));it.x=s.x+s.w-w;it.w=w;it.h=Math.max(5,Math.min(100-s.y,s.h+dy));if(it.t==='text'){it.s=Math.max(2,s.s*w/s.w);c.style.fontSize=it.s+'cqw'}});
+ handle('rm','✕','حذف').onclick=()=>{pg.items.splice(pg.items.indexOf(it),1);d.remove();save()};
+ if(it.t==='link'){
+  const open=()=>{sel={it,c};linkItem=it;$('name').value=it.v;$('url').value=it.u||'';$('linkbox').style.display='flex';$('url').focus()};
+  handle('ed','🔗','تعديل الرابط').onclick=open;
+  if(edit&&!it.u)c.onclick=open;
+ }
+ return d;
+}
+
+function page(i){
+ const p=el('div','page'),pg=pages[i];
+ if(!pg)return p;
+ pg.items.forEach(it=>p.append(makeItem(it,pg)));
+ p.append(el('div','num',(i+1).toLocaleString('ar-EG')));
+ return p;
+}
+let W,H;
+function size(){
+ const n=spread()?2:1;
+ W=Math.min((innerWidth-32)/n,Math.max(320,innerHeight-220)/1.414,560);H=W*1.414;
+ Object.assign($('book').style,{width:W*n+'px',height:H+'px'});
+}
+const put=(e,x)=>{e.style.left=x+'px';e.style.width=W+'px';return e};
+
+function render(){
+ size();const b=$('book'),s=first();
+ b.className=edit?'edit':'';b.textContent='';
+ if(spread())b.append(put(page(s+1),0),put(page(s),W));else b.append(put(page(s),0));
+ $('mode').textContent=edit?'✏️ التعديل: مفعّل':'🔒 التعديل: مغلق';$('mode').classList.toggle('on',edit);
+ $('edits').style.display=edit?'contents':'none';
+ $('fmt').style.display=edit?'flex':'none';
+ $('tools').style.display=edit?'flex':'none';
+ $('info').textContent=`صفحة ${s+1} من ${pages.length}`;
+ $('prev').disabled=s<=0;$('next').disabled=s+(spread()?2:1)>=pages.length;
+ $('delP').textContent='🗑️ حذف صفحة';armed=false;label();
+}
+
+// Arabic book: going forward lifts the left side and turns it rightwards
+function flip(dir){
+ const step=spread()?2:1,s=first(),t=s+dir*step;
+ if(busy||t<0||t>=pages.length)return;
+ busy=true;$('linkbox').style.display='none';
+ const b=$('book'),two=spread(),fwd=dir>0;
+ const leaf=el('div','leaf'),f=el('div','face'),k=el('div','face back');
+ let from,to,op=[1,1],x=0;
+ b.textContent='';
+ if(two){
+  b.append(put(page(fwd?t+1:s+1),0),put(page(fwd?s:t),W));
+  f.append(page(fwd?s+1:s));k.append(page(fwd?t:t+1));
+  x=fwd?0:W;from=0;to=fwd?180:-180;
+  leaf.style.transformOrigin=fwd?'right center':'left center';
+ }else{
+  b.append(put(page(fwd?t:s),0));
+  f.append(page(fwd?s:t));k.append(el('div','page'));
+  from=fwd?0:120;to=fwd?120:0;op=fwd?[1,0]:[0,1];
+  leaf.style.transformOrigin='right center';
+ }
+ leaf.append(f,k);put(leaf,x);
+ leaf.style.transform=`rotateY(${from}deg)`;leaf.style.opacity=op[0];
+ b.append(leaf);leaf.offsetWidth;
+ leaf.style.transform=`rotateY(${to}deg)`;leaf.style.opacity=op[1];
+ setTimeout(()=>{cur=t;busy=false;render()},820);
+}
+
+function label(){$('side').textContent='الإضافة في الصفحة: '+(side?'اليسرى':'اليمنى');$('side').hidden=!spread()}
+$('side').onclick=()=>{side=1-side;label()};
+function add(it){if(busy)return;const i=first()+(spread()?side:0);if(!pages[i])pages.push(blank());pages[i].items.push(it);save();render()}
+$('addT').onclick=()=>add({t:'text',x:15,y:35,w:70,h:12,s:5,v:'اكتب هنا'});
+$('addL').onclick=()=>add({t:'link',x:25,y:55,w:50,h:8,v:'اسم الرابط',u:''});
+$('addI').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const img=new Image(),u=URL.createObjectURL(file);
+ img.onload=()=>{
+  const k=Math.min(1,1200/Math.max(img.width,img.height)),c=el('canvas');
+  c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  add({t:'img',x:20,y:25,w:60,h:Math.min(70,60*img.height/img.width/1.414),v:c.toDataURL('image/webp',.85)});
+  URL.revokeObjectURL(u);
+ };
+ img.src=u;e.target.value='';
+};
+$('ok').onclick=()=>{
+ let u=$('url').value.trim();
+ if(u&&!/^https?:\/\//i.test(u))u='https://'+u;
+ linkItem.u=u;linkItem.v=$('name').value.trim()||linkItem.v;save();$('linkbox').style.display='none';render();
+};
+$('addP').onclick=()=>{if(busy)return;const i=first()+(spread()?2:1);pages.splice(Math.min(i,pages.length),0,blank());save();flip(1)};
+$('delP').onclick=()=>{
+ if(busy||pages.length<2)return;
+ if(!armed){armed=true;$('delP').textContent=`تأكيد حذف صفحة ${first()+1}؟`;return}
+ pages.splice(first(),1);cur=Math.min(first(),pages.length-1);save();render();
+};
+$('mode').onclick=()=>{if(busy)return;edit=!edit;$('linkbox').style.display='none';render()};
+$('next').onclick=()=>flip(1);$('prev').onclick=()=>flip(-1);
+addEventListener('keydown',e=>{
+ // e.code is the physical key, so this works with the Arabic keyboard layout too
+ if((e.ctrlKey||e.metaKey)&&e.code==='KeyG'){e.preventDefault();if(!e.repeat)$('mode').onclick();return}
+ if(e.target.isContentEditable||e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowLeft')flip(1);if(e.key==='ArrowRight')flip(-1);
+});
+// a click on the page itself (not on an item) turns it: left side forward, right side back
+$('book').onclick=e=>{
+ if(e.target.closest('.item'))return;
+ const r=$('book').getBoundingClientRect();
+ flip(e.clientX<r.left+r.width/2?1:-1);
+};
+let sx=null;
+$('book').onpointerdown=e=>sx=edit?null:e.clientX;
+$('book').onpointerup=e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)flip(e.clientX>sx?1:-1);sx=null};
+let lastW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;busy||render()}});
+
+render();
+if(!window.SAVED)try{
+ const q=indexedDB.open('flipbook',1);
+ q.onupgradeneeded=()=>q.result.createObjectStore('b');
+ q.onsuccess=()=>{
+  db=q.result;
+  const g=db.transaction('b').objectStore('b').get('p');
+  g.onsuccess=()=>{if(g.result){pages=g.result;header();footer();cover();render();save()}};
+  g.onerror=()=>{canSave=false;$('msg').textContent='تعذّرت قراءة الكتاب المحفوظ'};
+ };
+ q.onerror=()=>$('msg').textContent='الحفظ غير متاح في هذا المتصفح';
+}catch(e){$('msg').textContent='الحفظ غير متاح في هذا المتصفح'}
+</script></body></html>
